@@ -206,13 +206,6 @@ async function loadProfile() {
     document.getElementById("username").value = data.username || "";
     document.getElementById("country").value = data.country || "";
     document.getElementById("bio").value = data.bio || "";
-
-    if (data.avatar_url) {
-      avatarPreview.src = data.avatar_url;
-      avatarPreview.style.display = "block";
-    }
-  }
-}
 if (data.cover_url) {
   coverPreview.src = data.cover_url;
   coverPreview.style.display = "block";
