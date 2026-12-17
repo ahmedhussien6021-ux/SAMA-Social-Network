@@ -58,6 +58,46 @@ button {
   height: 120px;
   object-fit: cover;
 }
+  cover {
+  width: 100%;
+  height: 180px;
+  background: #dce8f8;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+#coverPreview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.cover label {
+  display: block;
+  text-align: center;
+  cursor: pointer;
+  color: #0756c9;
+  padding: 10px;
+}
+
+#coverInput {
+  display: block;
+  margin: 5px auto;
+}
+ከጨረስክ Done በለኝ።
+Done
+በጣም ጥሩ! 👏
+
+አሁን Cover Photo የሚጫንበትን የJavaScript ኮድ እንጨምራለን።
+ደረጃ 45፦
+በ`profile.html` ውስጥ ይህን መስመር ፈልግ፦
+async function loadProfile() {
+አጠገቡ ስትደርስ ኮዱን አትቀይር።
+
+አግኝተኸዋል? አዎ / አይ በለኝ።
 </style>
 </head>
 <body>
@@ -124,7 +164,33 @@ avatarInput.addEventListener("change", function() {
   avatarPreview.src = URL.createObjectURL(file);
   avatarPreview.style.display = "block";
 });
+const coverInput = document.getElementById("coverInput");
+const coverPreview = document.getElementById("coverPreview");
 
+coverInput.addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    this.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Image must be smaller than 5 MB.");
+    this.value = "";
+    return;
+  }
+
+  coverPreview.src = URL.createObjectURL(file);
+  coverPreview.style.display = "block";
+});
+
+ኮዱን ካስገባህ Done በለኝ።
+
+እስካሁ
 async function loadProfile() {
   const { data: { user }, error } =
     await supabaseClient.auth.getUser();
@@ -158,7 +224,10 @@ async function loadProfile() {
     }
   }
 }
-
+if (data.cover_url) {
+  coverPreview.src = data.cover_url;
+  coverPreview.style.display = "block";
+}
 async function saveProfile() {
   const { data: { user }, error } =
     await supabaseClient.auth.getUser();
@@ -188,8 +257,28 @@ async function saveProfile() {
       .getPublicUrl(filePath);
 
     avatarUrl = urlData.publicUrl;
+  
+let coverUrl = null;
+const coverFile = coverInput.files[0];
+
+if (coverFile) {
+  const coverPath = user.id + "/" + Date.now() + "-" + coverFile.name;
+
+  const { error: coverError } = await supabaseClient.storage
+    .from("covers")
+    .upload(coverPath, coverFile);
+
+  if (coverError) {
+    alert("Cover upload failed: " + coverError.message);
+    return;
   }
 
+  const { data: coverData } = supabaseClient.storage
+    .from("covers")
+    .getPublicUrl(coverPath);
+
+  coverUrl = coverData.publicUrl;
+}
   const profile = {
     user_id: user.id,
     full_name: document.getElementById("full_name").value,
@@ -201,7 +290,9 @@ async function saveProfile() {
   if (avatarUrl) {
     profile.avatar_url = avatarUrl;
   }
-
+if (coverUrl) {
+  profile.cover_url = coverUrl;
+}
   const { error: saveError } = await supabaseClient
     .from("profiles")
     .upsert(profile, { onConflict: "user_id" });
