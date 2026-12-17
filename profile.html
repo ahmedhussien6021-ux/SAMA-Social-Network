@@ -87,17 +87,6 @@ button {
   display: block;
   margin: 5px auto;
 }
-ከጨረስክ Done በለኝ።
-Done
-በጣም ጥሩ! 👏
-
-አሁን Cover Photo የሚጫንበትን የJavaScript ኮድ እንጨምራለን።
-ደረጃ 45፦
-በ`profile.html` ውስጥ ይህን መስመር ፈልግ፦
-async function loadProfile() {
-አጠገቡ ስትደርስ ኮዱን አትቀይር።
-
-አግኝተኸዋል? አዎ / አይ በለኝ።
 </style>
 </head>
 <body>
@@ -187,10 +176,6 @@ coverInput.addEventListener("change", function() {
   coverPreview.src = URL.createObjectURL(file);
   coverPreview.style.display = "block";
 });
-
-ኮዱን ካስገባህ Done በለኝ።
-
-እስካሁ
 async function loadProfile() {
   const { data: { user }, error } =
     await supabaseClient.auth.getUser();
