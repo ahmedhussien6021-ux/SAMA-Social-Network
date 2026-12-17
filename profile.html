@@ -1,0 +1,78 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMA - My Profile</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f5ff;
+  color: #17345c;
+}
+header {
+  background: #123A70;
+  color: white;
+  padding: 22px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+}
+.profile {
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 22px;
+  background: white;
+  border-radius: 15px;
+}
+h2 { text-align: center; }
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+input, textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #ccd6e5;
+  border-radius: 8px;
+}
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  background: #0756c9;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+<header>SAMA</header>
+<main class="profile">
+<h2>My Profile</h2>
+
+<label>Full Name</label>
+<input type="text" placeholder="Enter your full name">
+
+<label>Username</label>
+<input type="text" placeholder="Choose a username">
+
+<label>Country</label>
+<input type="text" placeholder="Your country">
+
+<label>Bio</label>
+<textarea placeholder="Tell us about yourself"></textarea>
+
+<label>Profile Photo</label>
+<input type="file" accept="image/*">
+
+<button type="button">Save Profile</button>
+</main>
+</body>
+</html>
