@@ -239,7 +239,8 @@ async function saveProfile() {
       .getPublicUrl(filePath);
 
     avatarUrl = urlData.publicUrl;
-  
+}
+
 let coverUrl = null;
 const coverFile = coverInput.files[0];
 
@@ -281,7 +282,7 @@ if (coverUrl) {
   if (saveError) {
     alert("Save failed: " + saveError.message);
   } else {
-    alert("Profile saved successfully!");
+    alert("Profile  successfully!");
   }
 }
 
