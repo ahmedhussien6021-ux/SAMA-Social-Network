@@ -214,6 +214,7 @@ if (data.cover_url) {
   }
 }
 async function saveProfile() {
+  alert("Save button is working!");
   const { data: { user }, error } =
     await supabaseClient.auth.getUser();
 
