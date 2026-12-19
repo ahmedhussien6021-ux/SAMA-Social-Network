@@ -247,7 +247,7 @@ async function saveProfile() {
 
 let coverUrl = null;
 const coverFile = coverInput.files[0];
-
+alert(coverFile ? "Cover photo selected" : "No cover photo selected");
 if (coverFile) {
   const coverPath = user.id + "/" + Date.now() + "-" + coverFile.name;
 
