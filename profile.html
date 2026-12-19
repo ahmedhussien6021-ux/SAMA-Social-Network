@@ -210,6 +210,8 @@ if (data.cover_url) {
   coverPreview.src = data.cover_url;
   coverPreview.style.display = "block";
 }
+  }
+}
 async function saveProfile() {
   const { data: { user }, error } =
     await supabaseClient.auth.getUser();
@@ -282,7 +284,7 @@ if (coverUrl) {
   if (saveError) {
     alert("Save failed: " + saveError.message);
   } else {
-    alert("Profile  successfully!");
+    alert("Profile saved successfully!");
   }
 }
 
