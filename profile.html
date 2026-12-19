@@ -179,9 +179,7 @@ coverInput.addEventListener("change", function() {
 
   coverPreview.src = URL.createObjectURL(file);
   coverPreview.style.display = "block";
-}
-}
-}
+});
 async function loadProfile() {
   const { data: { user }, error } =
     await supabaseClient.auth.getUser();
