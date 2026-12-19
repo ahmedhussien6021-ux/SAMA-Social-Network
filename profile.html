@@ -100,7 +100,12 @@ button {
   <button type="button" onclick="document.getElementById('coverInput').click()">
   Choose Cover Photo
 </button>
-  <input type="file" id="coverInput" accept="image/*">
+  <input
+  type="file"
+  id="coverInput"
+  accept="image/*"
+  onchange="alert(this.files.length ? 'Cover selected' : 'No file selected')"
+>
 </div>
 <h2>My Profile</h2>
 
