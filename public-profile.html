@@ -200,6 +200,62 @@ currentUserId = user.id;
     cover.style.display = "block";
   }
 }
+async function toggleFollow() {
+  if (!currentUserId || !targetUserId) {
+    alert("Profile is not ready.");
+    return;
+  }
+
+  if (currentUserId === targetUserId) {
+    alert("You cannot follow yourself.");
+    return;
+  }
+
+  const button = document.getElementById("followBtn");
+  button.disabled = true;
+
+  const { data: existingFollow, error: checkError } =
+    await supabaseClient
+      .from("follows")
+      .select("id")
+      .eq("follower_id", currentUserId)
+      .eq("following_id", targetUserId)
+      .maybeSingle();
+
+  if (checkError) {
+    alert("Error: " + checkError.message);
+    button.disabled = false;
+    return;
+  }
+
+  if (existingFollow) {
+    const { error } = await supabaseClient
+      .from("follows")
+      .delete()
+      .eq("id", existingFollow.id);
+
+    if (error) {
+      alert("Unfollow failed: " + error.message);
+    } else {
+      button.textContent = "Follow";
+    }
+  } else {
+    const { error } = await supabaseClient
+      .from("follows")
+      .insert({
+        follower_id: currentUserId,
+        following_id: targetUserId
+      });
+
+    if (error) {
+      alert("Follow failed: " + error.message);
+    } else {
+      button.textContent = "Following";
+    }
+  }
+
+  button.disabled = false;
+}
 
 loadPublicProfile();
 
