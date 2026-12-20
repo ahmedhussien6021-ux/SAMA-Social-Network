@@ -297,6 +297,17 @@ for (const post of data) {
   };
 
   item.appendChild(content);
+  if (post.image_url) {
+  const postImage = document.createElement("img");
+
+  postImage.src = post.image_url;
+  postImage.style.width = "100%";
+  postImage.style.maxWidth = "500px";
+  postImage.style.borderRadius = "10px";
+  postImage.style.marginTop = "10px";
+
+  item.appendChild(postImage);
+}
   item.appendChild(date);
   item.appendChild(likeButton);
 const commentBox = document.createElement("textarea");
