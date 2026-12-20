@@ -231,7 +231,55 @@ for (const post of data) {
   item.appendChild(content);
   item.appendChild(date);
   item.appendChild(likeButton);
+const commentBox = document.createElement("textarea");
+commentBox.placeholder = "Write a comment...";
 
+const commentButton = document.createElement("button");
+commentButton.textContent = "💬 Comment";
+
+const commentsDiv = document.createElement("div");
+
+commentButton.onclick = async function() {
+
+  const { data: { user } } =
+    await supabaseClient.auth.getUser();
+
+  if (!user) {
+    alert("Please login first.");
+    return;
+  }
+
+  const comment = commentBox.value.trim();
+
+  if (!comment) {
+    alert("Please write a comment.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("comments")
+    .insert({
+      post_id: post.id,
+      user_id: user.id,
+      content: comment
+    });
+
+  if (error) {
+    alert("Comment failed: " + error.message);
+    return;
+  }
+
+  commentBox.value = "";
+  alert("Comment published successfully!");
+
+  loadComments(post.id, commentsDiv);
+};
+
+item.appendChild(commentBox);
+item.appendChild(commentButton);
+item.appendChild(commentsDiv);
+
+loadComments(post.id, commentsDiv);
 postsDiv.appendChild(item);
 }
 
