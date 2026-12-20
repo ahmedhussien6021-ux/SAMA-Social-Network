@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SAMA - User Profile</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f5ff;
+  color: #17345c;
+}
+
+header {
+  background: #123A70;
+  color: white;
+  padding: 22px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.container {
+  width: calc(100% - 30px);
+  max-width: 600px;
+  margin: 25px auto;
+}
+
+.cover {
+  width: 100%;
+  height: 200px;
+  background: #dce8f8;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+#coverPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.profile {
+  background: white;
+  padding: 25px;
+  margin-top: 20px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+#avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: none;
+  margin: -80px auto 15px;
+  border: 5px solid white;
+  background: #dce8f8;
+}
+
+h2 {
+  margin: 10px 0;
+}
+
+.username {
+  color: #0756c9;
+  margin-bottom: 20px;
+}
+
+.info {
+  text-align: left;
+  margin-top: 20px;
+  line-height: 1.8;
+}
+
+button {
+  background: #0756c9;
+  color: white;
+  border: none;
+  padding: 13px 30px;
+  border-radius: 8px;
+  font-size: 16px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>SAMA</header>
+
+<div class="container">
+
+  <div class="cover">
+    <img id="coverPhoto" alt="Cover Photo">
+  </div>
+
+  <div class="profile">
+
+    <img id="avatar" alt="Profile Photo">
+
+    <h2 id="fullName">Loading...</h2>
+
+    <div class="username" id="username"></div>
+
+    <div class="info">
+      <p><strong>Country:</strong>
+      <span id="country"></span></p>
+
+      <p><strong>Bio:</strong>
+      <span id="bio"></span></p>
+    </div>
+
+    <button type="button">Follow</button>
+
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL =
+"https://hddhbklnydurmecaqkkj.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_5SL35LRGcHWrHyXfcFvALA_I_-9IVfL";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function loadPublicProfile() {
+
+  const { data: { user } } =
+    await supabaseClient.auth.getUser();
+
+  if (!user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get("username");
+
+  if (!name) {
+    document.getElementById("fullName").textContent =
+      "Username not provided";
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("profiles")
+    .select("*")
+    .eq("username", name)
+    .maybeSingle();
+
+  if (error || !data) {
+    document.getElementById("fullName").textContent =
+      "Profile not found";
+    return;
+  }
+
+  document.getElementById("fullName").textContent =
+    data.full_name || "";
+
+  document.getElementById("username").textContent =
+    "@" + (data.username || "");
+
+  document.getElementById("country").textContent =
+    data.country || "";
+
+  document.getElementById("bio").textContent =
+    data.bio || "";
+
+  if (data.avatar_url) {
+    const avatar = document.getElementById("avatar");
+    avatar.src = data.avatar_url;
+    avatar.style.display = "block";
+  }
+
+  if (data.cover_url) {
+    const cover = document.getElementById("coverPhoto");
+    cover.src = data.cover_url;
+    cover.style.display = "block";
+  }
+}
+
+loadPublicProfile();
+
+</script>
+
+</body>
+</html>
