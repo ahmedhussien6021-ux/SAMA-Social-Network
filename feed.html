@@ -142,7 +142,34 @@ alert("Post published successfully!");
 loadPosts();
 
 }
+async function loadComments(postId, commentsDiv) {
 
+  const { data, error } = await supabaseClient
+    .from("comments")
+    .select("*")
+    .eq("post_id", postId)
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    commentsDiv.textContent = "Error loading comments: " + error.message;
+    return;
+  }
+
+  commentsDiv.innerHTML = "";
+
+  data.forEach(comment => {
+
+    const commentItem = document.createElement("div");
+
+    commentItem.style.padding = "8px";
+    commentItem.style.borderTop = "1px solid #ddd";
+
+    commentItem.textContent = comment.content;
+
+    commentsDiv.appendChild(commentItem);
+
+  });
+}
 async function loadPosts() {
 
 const { data, error } = await supabaseClient
