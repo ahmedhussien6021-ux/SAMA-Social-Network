@@ -160,23 +160,80 @@ const postsDiv = document.getElementById("posts");
 
 postsDiv.innerHTML = "";
 
-data.forEach(post => {
+for (const post of data) {
 
-const item = document.createElement("div");
-item.className = "post";
+  const item = document.createElement("div");
+  item.className = "post";
 
-const content = document.createElement("div");
-content.className = "post-content";
-content.textContent = post.content;
+  const content = document.createElement("div");
+  content.className = "post-content";
+  content.textContent = post.content;
 
-const date = document.createElement("div");
-date.className = "post-date";
-date.textContent = new Date(post.created_at).toLocaleString();
+  const date = document.createElement("div");
+  date.className = "post-date";
+  date.textContent = new Date(post.created_at).toLocaleString();
 
-item.appendChild(content);
-item.appendChild(date);
+  const { data: likes, error: likesError } = await supabaseClient
+    .from("likes")
+    .select("user_id")
+    .eq("post_id", post.id);
 
-postsDiv.appendChild(item);
+  if (likesError) {
+    alert("Likes error: " + likesError.message);
+    return;
+  }
+
+  const { data: userData } = await supabaseClient.auth.getUser();
+  const user = userData.user;
+
+  const liked = user && likes.some(like => like.user_id === user.id);
+
+  const likeButton = document.createElement("button");
+  likeButton.textContent = "❤️ " + (liked ? "Liked" : "Like") + " (" + likes.length + ")";
+
+  likeButton.onclick = async function() {
+
+    if (!user) {
+      alert("Please login first.");
+      window.location.href = "login.html";
+      return;
+    }
+
+    if (liked) {
+      const { error } = await supabaseClient
+        .from("likes")
+        .delete()
+        .eq("post_id", post.id)
+        .eq("user_id", user.id);
+
+      if (error) {
+        alert("Unlike failed: " + error.message);
+        return;
+      }
+
+    } else {
+      const { error } = await supabaseClient
+        .from("likes")
+        .insert({
+          post_id: post.id,
+          user_id: user.id
+        });
+
+      if (error) {
+        alert("Like failed: " + error.message);
+        return;
+      }
+    }
+
+    loadPosts();
+  };
+
+  item.appendChild(content);
+  item.appendChild(date);
+  item.appendChild(likeButton);
+
+  postsDiv.appendChild(item);
+}
 
 });
 
