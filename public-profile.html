@@ -174,7 +174,8 @@ async function loadPublicProfile() {
       "Profile not found";
     return;
   }
-
+targetUserId = data.user_id;
+currentUserId = user.id;
   document.getElementById("fullName").textContent =
     data.full_name || "";
 
