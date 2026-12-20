@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMA - News Feed</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f5ff;
+  color: #17345c;
+}
+
+header {
+  background: #123A70;
+  color: white;
+  padding: 18px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 15px;
+}
+
+.post-box, .post {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button {
+  background: #0756c9;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+h2 {
+  margin-top: 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>SAMA</header>
+
+<div class="container">
+
+<div class="post-box">
+<h2>Create Post</h2>
+
+<textarea id="postText"
+placeholder="What's happening in your world?"></textarea>
+
+<button onclick="createPost()">Post</button>
+</div>
+
+<div id="posts">
+</div>
+
+</div>
+
+</body>
+</html>
