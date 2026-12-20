@@ -204,6 +204,20 @@ currentUserId = user.id;
     cover.style.display = "block";
   }
 }
+  async function loadFollowCounts() {
+  const { count: followers } = await supabaseClient
+    .from("follows")
+    .select("*", { count: "exact", head: true })
+    .eq("following_id", targetUserId);
+
+  const { count: following } = await supabaseClient
+    .from("follows")
+    .select("*", { count: "exact", head: true })
+    .eq("follower_id", targetUserId);
+
+  document.getElementById("followersCount").textContent = followers ?? 0;
+  document.getElementById("followingCount").textContent = following ?? 0;
+}
 async function toggleFollow() {
   if (!currentUserId || !targetUserId) {
     alert("Profile is not ready.");
