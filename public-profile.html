@@ -203,6 +203,8 @@ currentUserId = user.id;
     cover.src = data.cover_url;
     cover.style.display = "block";
   }
+  
+await loadFollowCounts();
 }
   async function loadFollowCounts() {
   const { count: followers } = await supabaseClient
