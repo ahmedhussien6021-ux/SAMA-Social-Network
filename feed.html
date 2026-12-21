@@ -224,7 +224,8 @@ return;
 }
 
 const postsDiv = document.getElementById("posts");
-
+const sharedPostId =
+  new URLSearchParams(window.location.search).get("post");
 postsDiv.innerHTML = "";
 
 for (const post of data) {
