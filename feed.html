@@ -211,6 +211,28 @@ async function loadComments(postId, commentsDiv) {
 
   });
 }
+  async function createNotification(recipientId, type, postId = null) {
+
+  const { data: { user } } =
+    await supabaseClient.auth.getUser();
+
+  if (!user || recipientId === user.id) {
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("notifications")
+    .insert({
+      recipient_id: recipientId,
+      actor_id: user.id,
+      type: type,
+      post_id: postId
+    });
+
+  if (error) {
+    console.log("Notification error:", error.message);
+  }
+}
 async function loadPosts() {
 const { data, error } = await supabaseClient
 .from("posts")
