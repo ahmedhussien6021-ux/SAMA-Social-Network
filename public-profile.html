@@ -273,7 +273,17 @@ alert("Follow button is working!");
       button.textContent = "Following";
     }
   }
+const { error: notificationError } = await supabaseClient
+  .from("notifications")
+  .insert({
+    recipient_id: targetUserId,
+    actor_id: currentUserId,
+    type: "follow"
+  });
 
+if (notificationError) {
+  console.log("Follow notification error:", notificationError.message);
+}
   button.disabled = false;
     await loadFollowCounts();
 }
