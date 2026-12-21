@@ -212,7 +212,16 @@ async function loadComments(postId, commentsDiv) {
   });
 }
 async function loadPosts() {
+if (post.image_url) {
+  const postImage = document.createElement("img");
 
+  postImage.src = post.image_url;
+  postImage.style.width = "100%";
+  postImage.style.maxWidth = "500px";
+  postImage.style.borderRadius = "10px";
+
+  item.appendChild(postImage);
+}
 const { data, error } = await supabaseClient
 .from("posts")
 .select("*")
