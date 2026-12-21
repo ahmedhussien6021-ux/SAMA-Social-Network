@@ -175,7 +175,11 @@ async function createPost() {
     alert("Post failed: " + error.message);
     return;
   }
-
+await createNotification(
+  post.user_id,
+  "like",
+  post.id
+);
   document.getElementById("postText").value = "";
   document.getElementById("postImage").value = "";
 
