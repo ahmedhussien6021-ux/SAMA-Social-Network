@@ -329,6 +329,42 @@ for (const post of data) {
 }
   item.appendChild(date);
   item.appendChild(likeButton);
+  const shareButton = document.createElement("button");
+
+shareButton.textContent = "🔗 Share Post";
+
+shareButton.onclick = async function() {
+
+  const postLink =
+    window.location.origin +
+    window.location.pathname +
+    "?post=" + post.id;
+
+  if (navigator.share) {
+
+    try {
+      await navigator.share({
+        title: "SAMA Post",
+        text: post.content,
+        url: postLink
+      });
+    } catch (error) {
+      console.log("Share cancelled");
+    }
+
+  } else {
+
+    try {
+      await navigator.clipboard.writeText(postLink);
+      alert("Post link copied successfully!");
+    } catch (error) {
+      alert("Unable to copy link.");
+    }
+
+  }
+};
+
+item.appendChild(shareButton);
   if (user && post.user_id === user.id) {
 
   const deleteButton = document.createElement("button");
