@@ -199,7 +199,11 @@ async function loadComments(postId, commentsDiv) {
     commentsDiv.textContent = "Error loading comments: " + error.message;
     return;
   }
-
+await createNotification(
+  post.user_id,
+  "comment",
+  post.id
+);
   commentsDiv.innerHTML = "";
 
   data.forEach(comment => {
