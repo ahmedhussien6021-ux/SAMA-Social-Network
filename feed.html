@@ -213,12 +213,22 @@ async function loadComments(postId, commentsDiv) {
 }
 async function loadPosts() {
 if (post.image_url) {
+
   const postImage = document.createElement("img");
 
   postImage.src = post.image_url;
+  postImage.alt = "Post Photo";
+  postImage.style.display = "block";
   postImage.style.width = "100%";
   postImage.style.maxWidth = "500px";
-  postImage.style.borderRadius = "10px";
+  postImage.style.height = "auto";
+  postImage.style.objectFit = "contain";
+  postImage.style.borderRadius = "12px";
+  postImage.style.margin = "12px 0";
+
+  postImage.onerror = function() {
+    console.log("Image failed to load:", post.image_url);
+  };
 
   item.appendChild(postImage);
 }
