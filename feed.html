@@ -107,82 +107,81 @@ SUPABASE_KEY
 );
 
 async function createPost() {
-alert("Create Post is working!");
-const { data: { user } } =
-await supabaseClient.auth.getUser();
 
-if (!user) {
-alert("Please login first.");
-window.location.href = "login.html";
-return;
-}
+  const { data: { user } } =
+    await supabaseClient.auth.getUser();
 
-const content =
-document.getElementById("postText").value.trim();
-
-if (!content) {
-alert("Please write something.");
-return;
-}
-const imageFile = document.getElementById("postImage").files[0];
-
-let imageUrl = null;
-
-if (imageFile) {
-  if (!imageFile.type.startsWith("image/")) {
-    alert("Please select an image.");
+  if (!user) {
+    alert("Please login first.");
+    window.location.href = "login.html";
     return;
   }
 
-  if (imageFile.size > 5 * 1024 * 1024) {
-    alert("Image must be less than 5 MB.");
+  const content =
+    document.getElementById("postText").value.trim();
+
+  const imageFile =
+    document.getElementById("postImage").files[0];
+
+  if (!content && !imageFile) {
+    alert("Please write something or select a photo.");
     return;
   }
 
-  const filePath = user.id + "/" + Date.now() + "-" + imageFile.name;
+  let imageUrl = null;
 
-  const { error: uploadError } = await supabaseClient
-    .storage
-    .from("post-images")
-    .upload(filePath, imageFile);
+  if (imageFile) {
 
-  if (uploadError) {
-    alert("Image upload failed: " + uploadError.message);
+    if (!imageFile.type.startsWith("image/")) {
+      alert("Please select an image.");
+      return;
+    }
+
+    if (imageFile.size > 5 * 1024 * 1024) {
+      alert("Image must be less than 5 MB.");
+      return;
+    }
+
+    const filePath =
+      user.id + "/" + Date.now() + "-" + imageFile.name;
+
+    const { error: uploadError } = await supabaseClient
+      .storage
+      .from("post-images")
+      .upload(filePath, imageFile);
+
+    if (uploadError) {
+      alert("Image upload failed: " + uploadError.message);
+      return;
+    }
+
+    const { data: urlData } = supabaseClient
+      .storage
+      .from("post-images")
+      .getPublicUrl(filePath);
+
+    imageUrl = urlData.publicUrl;
+  }
+
+  const { error } = await supabaseClient
+    .from("posts")
+    .insert({
+      user_id: user.id,
+      content: content || "",
+      image_url: imageUrl
+    });
+
+  if (error) {
+    alert("Post failed: " + error.message);
     return;
   }
 
-  const { data: urlData } = supabaseClient
-    .storage
-    .from("post-images")
-    .getPublicUrl(filePath);
+  document.getElementById("postText").value = "";
+  document.getElementById("postImage").value = "";
 
-  imageUrl = urlData.publicUrl;
-}
-  console.log("Post image URL:", imageUrl);
+  alert("Post published successfully!");
 
-const { error } = await supabaseClient
-  .from("posts")
-  .insert({
-    user_id: user.id,
-    content: content,
-    image_url: imageUrl
-  });
-
-if (error) {
-  alert("Post failed: " + error.message);
-  return;
-}
-if (error) {
-alert("Post failed: " + error.message);
-return;
-}
-
-document.getElementById("postText").value = "";
-
-alert("Post published successfully!");
-
-loadPosts();
-
+  loadPosts();
 }
 async function loadComments(postId, commentsDiv) {
 
