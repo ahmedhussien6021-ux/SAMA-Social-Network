@@ -235,7 +235,10 @@ if (sharedPostId && String(post.id) === sharedPostId) {
 }
   const item = document.createElement("div");
   item.className = "post";
-
+if (sharedPostId && String(post.id) === sharedPostId) {
+  item.style.border = "3px solid #1877F2";
+  item.style.background = "#eef5ff";
+}
   const content = document.createElement("div");
   content.className = "post-content";
   content.textContent = post.content;
