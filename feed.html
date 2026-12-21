@@ -336,6 +336,44 @@ if (sharedPostId && String(post.id) === sharedPostId) {
 }
   item.appendChild(date);
   item.appendChild(likeButton);
+if (user && post.user_id === user.id) {
+
+  const editButton = document.createElement("button");
+  editButton.textContent = "✏️ Edit Post";
+
+  editButton.onclick = async function() {
+
+    const newContent = prompt(
+      "Edit your post:",
+      post.content
+    );
+
+    if (newContent === null) {
+      return;
+    }
+
+    if (!newContent.trim()) {
+      alert("Post cannot be empty.");
+      return;
+    }
+
+    const { error } = await supabaseClient
+      .from("posts")
+      .update({ content: newContent.trim() })
+      .eq("id", post.id)
+      .eq("user_id", user.id);
+
+    if (error) {
+      alert("Edit failed: " + error.message);
+      return;
+    }
+
+    alert("Post updated successfully!");
+    loadPosts();
+  };
+
+  item.appendChild(editButton);
+}
   const shareButton = document.createElement("button");
 
 shareButton.textContent = "🔗 Share Post";
