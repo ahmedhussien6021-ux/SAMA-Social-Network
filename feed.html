@@ -229,7 +229,10 @@ const sharedPostId =
 postsDiv.innerHTML = "";
 
 for (const post of data) {
-
+if (sharedPostId && String(post.id) === sharedPostId) {
+  item.style.border = "3px solid #1877F2";
+  item.style.background = "#eef5ff";
+}
   const item = document.createElement("div");
   item.className = "post";
 
