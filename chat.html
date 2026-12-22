@@ -469,10 +469,15 @@ async function loadMessages() {
 
   if (!currentUser) return;
 
+  const box = document.getElementById("messages");
+
   const username =
     document.getElementById("receiverUsername").value.trim();
 
-  if (!username) return;
+  if (!username) {
+    box.innerHTML = "Enter a username to view messages.";
+    return;
+  }
 
   const { data: receiver, error: receiverError } =
     await supabaseClient
