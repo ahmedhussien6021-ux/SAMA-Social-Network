@@ -199,11 +199,17 @@ if (receiver) {
   if (profile && profile.last_seen) {
 
     const lastSeen = new Date(profile.last_seen).getTime();
-    const isOnline = Date.now() - lastSeen < 60000;
+const difference = Date.now() - lastSeen;
 
-    status.textContent = isOnline
-      ? "🟢 Online"
-      : "⚫ Offline";
+if (difference < 60000) {
+  status.textContent = "🟢 Online";
+} else {
+  const minutes = Math.floor(difference / 60000);
+
+  status.textContent = minutes < 60
+    ? "⚫ Last seen " + minutes + " minutes ago"
+    : "⚫ Last seen " + Math.floor(minutes / 60) + " hours ago";
+}
 
   } else {
     status.textContent = "⚫ Offline";
