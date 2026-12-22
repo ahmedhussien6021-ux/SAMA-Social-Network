@@ -463,24 +463,102 @@ async function sendMessage() {
   loadMessages();
 }
 
-  item.appendChild(deleteButton);
+
 }
-    box.appendChild(item);
+async function loadMessages() {
 
-    if (
-      message.receiver_id === currentUser.id &&
-      !message.is_read
-    ) {
+  if (!currentUser) return;
 
-      await supabaseClient
-      .from("messages")
-      .update({ is_read: true })
-      .eq("id", message.id);
+  const username =
+    document.getElementById("receiverUsername").value.trim();
+
+  if (!username) return;
+
+  const { data: receiver, error: receiverError } =
+    await supabaseClient
+      .from("profiles")
+      .select("user_id")
+      .eq("username", username)
+      .maybeSingle();
+
+  if (receiverError || !receiver) return;
+
+  const { data: messages, error } = await supabaseClient
+    .from("messages")
+    .select("*")
+    .or(
+      `and(sender_id.eq.${currentUser.id},receiver_id.eq.${receiver.user_id}),and(sender_id.eq.${receiver.user_id},receiver_id.eq.${currentUser.id})`
+    )
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.log("Messages error:", error.message);
+    return;
+  }
+
+  const box = document.getElementById("messages");
+  box.innerHTML = "";
+
+  for (const message of messages) {
+
+    const item = document.createElement("div");
+
+    item.style.padding = "10px";
+    item.style.margin = "8px";
+    item.style.borderRadius = "10px";
+    item.style.background =
+      message.sender_id === currentUser.id ? "#dcecff" : "#eeeeee";
+
+    item.textContent =
+      message.sender_id === currentUser.id ? "You: " : "Message: ";
+
+    if (message.message_type === "voice" && message.audio_url) {
+
+      item.textContent += "🎤 Voice message";
+
+      const audio = document.createElement("audio");
+      audio.controls = true;
+      audio.src = message.audio_url;
+      audio.style.display = "block";
+      audio.style.width = "250px";
+
+      item.appendChild(audio);
+
+    } else {
+
+      const text = document.createElement("div");
+      text.textContent = message.content || "";
+      item.appendChild(text);
 
     }
+
+    if (message.image_url) {
+
+      const photo = document.createElement("img");
+      photo.src = message.image_url;
+      photo.alt = "Chat photo";
+      photo.style.display = "block";
+      photo.style.maxWidth = "220px";
+      photo.style.width = "100%";
+      photo.style.height = "auto";
+      photo.style.borderRadius = "12px";
+      photo.style.marginTop = "8px";
+
+      item.appendChild(photo);
+    }
+
+    if (message.receiver_id === currentUser.id && !message.is_read) {
+
+      await supabaseClient
+        .from("messages")
+        .update({ is_read: true })
+        .eq("id", message.id);
+
+    }
+
+    box.appendChild(item);
   }
 }
-
 initializeChat();
 
 </script>
