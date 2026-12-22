@@ -124,6 +124,21 @@ SUPABASE_KEY
 );
 
 let currentUser = null;
+  let presenceTimer = null;
+
+async function updateMyStatus() {
+
+  if (!currentUser) return;
+
+  await supabaseClient
+    .from("profiles")
+    .update({
+      last_seen: new Date().toISOString()
+    })
+    .eq("user_id", currentUser.id);
+
+}
+
 
 async function initializeChat() {
 
