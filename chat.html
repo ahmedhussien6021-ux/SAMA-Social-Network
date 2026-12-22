@@ -230,6 +230,12 @@ async function loadMessages() {
     item.textContent =
       (message.sender_id === currentUser.id ? "You: " : "Message: ")
       + message.content;
+    const messageDate = document.createElement("small");
+
+messageDate.textContent =
+  new Date(message.created_at).toLocaleString();
+
+item.appendChild(messageDate);
 
     box.appendChild(item);
 
