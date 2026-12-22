@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMA - Private Chat</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f5ff;
+  color: #17345c;
+}
+
+header {
+  background: #123A70;
+  color: white;
+  padding: 18px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 15px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+button {
+  background: #123A70;
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.message {
+  background: white;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+}
+
+.sent {
+  border-left: 4px solid #18A9E5;
+}
+
+.received {
+  border-left: 4px solid #123A70;
+}
+</style>
+</head>
+
+<body>
+
+<header>SAMA 💬 Private Chat</header>
+
+<div class="container">
+
+<h3>Send Message</h3>
+
+<input
+type="text"
+id="receiverUsername"
+placeholder="Enter receiver username">
+
+<textarea
+id="messageText"
+placeholder="Write your message..."></textarea>
+
+<button onclick="sendMessage()">Send Message</button>
+
+<h3>My Messages</h3>
+
+<div id="messages">Loading messages...</div>
+
+</div>
+
+<script>
+
+const SUPABASE_URL =
+"https://hddhbklnydurmecaqkkj.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_5SL35LRGcHWrHyXfcFvALA_I_-9IVfL";
+
+const supabaseClient = supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+let currentUser = null;
+
+async function initializeChat() {
+
+  const { data, error } =
+  await supabaseClient.auth.getUser();
+
+  if (error || !data.user) {
+    alert("Please login first.");
+    window.location.href = "login.html";
+    return;
+  }
+
+  currentUser = data.user;
+
+  loadMessages();
+}
+
+async function sendMessage() {
+
+  const username =
+  document.getElementById("receiverUsername").value.trim();
+
+  const content =
+  document.getElementById("messageText").value.trim();
+
+  if (!username || !content) {
+    alert("Enter username and message.");
+    return;
+  }
+
+  const { data: receiver, error: receiverError } =
+  await supabaseClient
+  .from("profiles")
+  .select("user_id")
+  .eq("username", username)
+  .maybeSingle();
+
+  if (receiverError || !receiver) {
+    alert("User not found.");
+    return;
+  }
+
+  if (receiver.user_id === currentUser.id) {
+    alert("You cannot message yourself.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+  .from("messages")
+  .insert({
+    sender_id: currentUser.id,
+    receiver_id: receiver.user_id,
+    content: content
+  });
+
+  if (error) {
+    alert("Message failed: " + error.message);
+    return;
+  }
+
+  document.getElementById("messageText").value = "";
+
+  alert("Message sent successfully!");
+
+  loadMessages();
+}
+
+async function loadMessages() {
+
+  const { data, error } = await supabaseClient
+  .from("messages")
+  .select("*")
+  .or(
+    `sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`
+  )
+  .order("created_at", { ascending: true });
+
+  const box = document.getElementById("messages");
+
+  if (error) {
+    box.textContent = "Error: " + error.message;
+    return;
+  }
+
+  box.innerHTML = "";
+
+  if (!data.length) {
+    box.textContent = "No messages yet.";
+    return;
+  }
+
+  for (const message of data) {
+
+    const item = document.createElement("div");
+
+    item.className = "message";
+
+    item.classList.add(
+      message.sender_id === currentUser.id
+      ? "sent"
+      : "received"
+    );
+
+    item.textContent =
+      (message.sender_id === currentUser.id ? "You: " : "Message: ")
+      + message.content;
+
+    box.appendChild(item);
+
+    if (
+      message.receiver_id === currentUser.id &&
+      !message.is_read
+    ) {
+
+      await supabaseClient
+      .from("messages")
+      .update({ is_read: true })
+      .eq("id", message.id);
+
+    }
+  }
+}
+
+initializeChat();
+
+</script>
+
+</body>
+</html>
