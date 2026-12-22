@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMA - Notifications</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f5ff;
+  color: #17345c;
+}
+
+header {
+  background: #123A70;
+  color: white;
+  padding: 18px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 15px;
+}
+
+.notification {
+  background: white;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #ddd;
+}
+
+.unread {
+  border-left: 5px solid #18A9E5;
+}
+
+button {
+  background: #123A70;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<header>SAMA 🔔 Notifications</header>
+
+<div class="container">
+  <button onclick="loadNotifications()">Refresh</button>
+  <div id="notifications">Loading notifications...</div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://hddhbklnydurmecaqkkj.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_5SL35LRGcHWrHyXfcFvALA_I_-9IVfL";
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function loadNotifications() {
+
+  const box = document.getElementById("notifications");
+
+  const { data: { user } } =
+    await supabaseClient.auth.getUser();
+
+  if (!user) {
+    box.textContent = "Please login first.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("notifications")
+    .select("*")
+    .eq("recipient_id", user.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    box.textContent = "Error: " + error.message;
+    return;
+  }
+
+  box.innerHTML = "";
+
+  if (!data.length) {
+    box.textContent = "No notifications yet.";
+    return;
+  }
+
+  for (const notification of data) {
+
+    const item = document.createElement("div");
+
+    item.className = "notification";
+
+    if (!notification.is_read) {
+      item.classList.add("unread");
+    }
+
+    const message = document.createElement("p");
+
+    if (notification.type === "like") {
+      message.textContent = "❤️ Someone liked your post.";
+    } else if (notification.type === "comment") {
+      message.textContent = "💬 Someone commented on your post.";
+    } else if (notification.type === "follow") {
+      message.textContent = "👥 Someone followed you.";
+    } else {
+      message.textContent = "New notification.";
+    }
+
+    const date = document.createElement("small");
+
+    date.textContent =
+      new Date(notification.created_at).toLocaleString();
+
+    item.appendChild(message);
+    item.appendChild(date);
+
+    box.appendChild(item);
+
+    if (!notification.is_read) {
+
+      const { error: updateError } = await supabaseClient
+        .from("notifications")
+        .update({ is_read: true })
+        .eq("id", notification.id);
+
+      if (updateError) {
+        console.log(updateError.message);
+      }
+    }
+  }
+}
+
+loadNotifications();
+</script>
+
+</body>
+</html>
