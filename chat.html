@@ -183,7 +183,34 @@ presenceTimer = setInterval(updateMyStatus, 30000);
   )
   .subscribe();
 }
+let typingTimer;
 
+async function sendTypingStatus() {
+
+  const receiverUsername =
+    document.getElementById("receiverUsername").value.trim();
+
+  if (!currentUser || !receiverUsername) return;
+
+  const { data: receiver } = await supabaseClient
+    .from("profiles")
+    .select("user_id")
+    .eq("username", receiverUsername)
+    .maybeSingle();
+
+  if (!receiver || receiver.user_id === currentUser.id) return;
+
+  await supabaseClient
+    .from("typing_status")
+    .upsert({
+      sender_id: currentUser.id,
+      receiver_id: receiver.user_id,
+      is_typing: true,
+      updated_at: new Date().toISOString()
+    }, {
+      onConflict: "sender_id,receiver_id"
+    });
+}
 async function sendMessage() {
 
   const username =
