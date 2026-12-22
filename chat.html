@@ -109,7 +109,17 @@ oninput="sendTypingStatus()"></textarea>
 style="color:#1877F2; font-size:14px; margin:8px 0;">
 </div>
 <button onclick="sendMessage()">Send Message</button>
+<br><br>
 
+<button onclick="startRecording()" id="recordButton">
+  🎤 Record Voice
+</button>
+
+<button onclick="stopRecording()" id="stopButton" disabled>
+  ⏹ Stop Recording
+</button>
+
+<div id="recordStatus"></div>
 <h3>My Messages</h3>
 
 <div id="messages">Loading messages...</div>
