@@ -367,6 +367,19 @@ messageDate.textContent =
   new Date(message.created_at).toLocaleString();
 
 item.appendChild(messageDate);
+    if (message.sender_id === currentUser.id) {
+
+  const readStatus = document.createElement("small");
+
+  readStatus.style.display = "block";
+  readStatus.style.textAlign = "right";
+
+  readStatus.textContent = message.is_read
+    ? "✓✓ Seen"
+    : "✓ Sent";
+
+  item.appendChild(readStatus);
+}
 if (message.sender_id === currentUser.id) {
 
   const deleteButton = document.createElement("button");
