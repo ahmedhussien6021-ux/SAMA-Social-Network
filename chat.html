@@ -211,6 +211,37 @@ async function sendTypingStatus() {
       onConflict: "sender_id,receiver_id"
     });
 }
+  async function checkTypingStatus() {
+
+  const username =
+    document.getElementById("receiverUsername").value.trim();
+
+  if (!currentUser || !username) return;
+
+  const { data: receiver } = await supabaseClient
+    .from("profiles")
+    .select("user_id")
+    .eq("username", username)
+    .maybeSingle();
+
+  if (!receiver) return;
+
+  const { data } = await supabaseClient
+    .from("typing_status")
+    .select("*")
+    .eq("sender_id", receiver.user_id)
+    .eq("receiver_id", currentUser.id)
+    .maybeSingle();
+
+  const status = document.getElementById("typingStatus");
+
+  if (data && data.is_typing &&
+      Date.now() - new Date(data.updated_at).getTime() < 5000) {
+    status.textContent = "✍️ Typing...";
+  } else {
+    status.textContent = "";
+  }
+}
 async function sendMessage() {
 
   const username =
