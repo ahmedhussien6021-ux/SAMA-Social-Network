@@ -183,6 +183,7 @@ presenceTimer = setInterval(updateMyStatus, 30000);
     }
   )
   .subscribe();
+    setInterval(checkTypingStatus, 2000);
 }
 let typingTimer;
 
