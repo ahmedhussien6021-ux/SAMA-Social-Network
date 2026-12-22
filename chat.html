@@ -284,6 +284,85 @@ async function startRecording() {
     alert("Microphone access failed: " + error.message);
   }
 }
+  async function stopRecording() {
+
+  if (!mediaRecorder || mediaRecorder.state !== "recording") {
+    return;
+  }
+
+  mediaRecorder.onstop = async function() {
+
+    const username = document
+      .getElementById("receiverUsername").value.trim();
+
+    const { data: receiver } = await supabaseClient
+      .from("profiles")
+      .select("user_id")
+      .eq("username", username)
+      .maybeSingle();
+
+    if (!receiver || receiver.user_id === currentUser.id) {
+      alert("Please enter a valid receiver username.");
+      return;
+    }
+
+    const audioBlob = new Blob(audioChunks, {
+      type: mediaRecorder.mimeType
+    });
+
+    const filePath =
+      currentUser.id + "/" +
+      receiver.user_id + "/" +
+      Date.now() + ".webm";
+
+    const { error: uploadError } = await supabaseClient
+      .storage
+      .from("voice-messages")
+      .upload(filePath, audioBlob);
+
+    if (uploadError) {
+      alert("Voice upload failed: " + uploadError.message);
+      return;
+    }
+
+    const { data: urlData, error: urlError } = await supabaseClient
+      .storage
+      .from("voice-messages")
+      .createSignedUrl(filePath, 604800);
+
+    if (urlError) {
+      alert("Audio link failed: " + urlError.message);
+      return;
+    }
+
+    const { error } = await supabaseClient
+      .from("messages")
+      .insert({
+        sender_id: currentUser.id,
+        receiver_id: receiver.user_id,
+        content: "Voice message",
+        audio_url: urlData.signedUrl,
+        message_type: "voice"
+      });
+
+    if (error) {
+      alert("Message failed: " + error.message);
+      return;
+    }
+
+    mediaRecorder.stream.getTracks().forEach(track => track.stop());
+
+    document.getElementById("recordStatus").textContent =
+      "✅ Voice message sent!";
+
+    loadMessages();
+  };
+
+  mediaRecorder.stop();
+
+  document.getElementById("recordButton").disabled = false;
+  document.getElementById("stopButton").disabled = true;
+}
 async function sendMessage() {
 
   const username =
