@@ -254,6 +254,36 @@ async function sendTypingStatus() {
     status.textContent = "";
   }
 }
+  let mediaRecorder;
+let audioChunks = [];
+
+async function startRecording() {
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: true
+    });
+
+    mediaRecorder = new MediaRecorder(stream);
+    audioChunks = [];
+
+    mediaRecorder.ondataavailable = (event) => {
+      if (event.data.size > 0) {
+        audioChunks.push(event.data);
+      }
+    };
+
+    mediaRecorder.start();
+
+    document.getElementById("recordButton").disabled = true;
+    document.getElementById("stopButton").disabled = false;
+    document.getElementById("recordStatus").textContent =
+      "🔴 Recording...";
+
+  } catch (error) {
+    alert("Microphone access failed: " + error.message);
+  }
+}
 async function sendMessage() {
 
   const username =
