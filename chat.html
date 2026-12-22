@@ -477,9 +477,29 @@ async function loadMessages() {
       : "received"
     );
 
-    item.textContent =
-      (message.sender_id === currentUser.id ? "You: " : "Message: ")
-      + message.content;
+    if (message.message_type === "voice" && message.audio_url) {
+
+  const audio = document.createElement("audio");
+
+  audio.controls = true;
+  audio.src = message.audio_url;
+  audio.style.display = "block";
+  audio.style.width = "250px";
+
+  item.textContent =
+    message.sender_id === currentUser.id
+      ? "🎤 You sent a voice message"
+      : "🎤 Voice message";
+
+  item.appendChild(audio);
+
+} else {
+
+  item.textContent =
+    (message.sender_id === currentUser.id ? "You: " : "Message: ")
+    + message.content;
+
+}
     const messageDate = document.createElement("small");
 
 messageDate.textContent =
