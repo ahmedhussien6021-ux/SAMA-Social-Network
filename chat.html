@@ -467,7 +467,10 @@ async function sendMessage() {
 }
 async function loadMessages() {
 
-  if (!currentUser) return;
+  if (!currentUser) {
+  alert("Current user is not loaded yet.");
+  return;
+}
 
   const box = document.getElementById("messages");
 
