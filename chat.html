@@ -486,7 +486,10 @@ async function loadMessages() {
       .eq("username", username)
       .maybeSingle();
 
-  if (receiverError || !receiver) return;
+  if (receiverError || !receiver) {
+  alert("Receiver error: " + (receiverError?.message || "Username not found"));
+  return;
+}
 
   const { data: messages, error } = await supabaseClient
     .from("messages")
