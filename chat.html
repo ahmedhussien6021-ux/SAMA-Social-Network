@@ -449,111 +449,95 @@ if (difference < 60000) {
   loadMessages();
 }
 
-async function loadMessages() {
+async function sendMessage() {
 
-  const { data, error } = await supabaseClient
-  .from("messages")
-  .select("*")
-  .or(
-    `sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`
-  )
-  .order("created_at", { ascending: true });
+  const username =
+    document.getElementById("receiverUsername").value.trim();
 
-  const box = document.getElementById("messages");
+  const content =
+    document.getElementById("messageText").value.trim();
+
+  const imageFile =
+    document.getElementById("chatImage").files[0];
+
+  if (!username || (!content && !imageFile)) {
+    alert("Enter a message or select a photo.");
+    return;
+  }
+
+  const { data: receiver, error: receiverError } =
+    await supabaseClient
+      .from("profiles")
+      .select("user_id")
+      .eq("username", username)
+      .maybeSingle();
+
+  if (receiverError || !receiver) {
+    alert("User not found.");
+    return;
+  }
+
+  if (receiver.user_id === currentUser.id) {
+    alert("You cannot message yourself.");
+    return;
+  }
+
+  let imageUrl = null;
+
+  if (imageFile) {
+
+    if (!imageFile.type.startsWith("image/")) {
+      alert("Please select an image.");
+      return;
+    }
+
+    if (imageFile.size > 5 * 1024 * 1024) {
+      alert("Image must be less than 5 MB.");
+      return;
+    }
+
+    const filePath =
+      currentUser.id + "/" + Date.now() + "-" + imageFile.name;
+
+    const { error: uploadError } = await supabaseClient
+      .storage
+      .from("chat-images")
+      .upload(filePath, imageFile);
+
+    if (uploadError) {
+      alert("Photo upload failed: " + uploadError.message);
+      return;
+    }
+
+    const { data: urlData } = supabaseClient
+      .storage
+      .from("chat-images")
+      .getPublicUrl(filePath);
+
+    imageUrl = urlData.publicUrl;
+  }
+
+  const { error } = await supabaseClient
+    .from("messages")
+    .insert({
+      sender_id: currentUser.id,
+      receiver_id: receiver.user_id,
+      content: content || "📷 Photo",
+      image_url: imageUrl
+    });
 
   if (error) {
-    box.textContent = "Error: " + error.message;
+    alert("Message failed: " + error.message);
     return;
   }
 
-  box.innerHTML = "";
+  document.getElementById("messageText").value = "";
+  document.getElementById("chatImage").value = "";
 
-  if (!data.length) {
-    box.textContent = "No messages yet.";
-    return;
-  }
+  alert("Message sent successfully!");
 
-  for (const message of data) {
-
-    const item = document.createElement("div");
-
-    item.className = "message";
-
-    item.classList.add(
-      message.sender_id === currentUser.id
-      ? "sent"
-      : "received"
-    );
-
-    if (message.message_type === "voice" && message.audio_url) {
-
-  const audio = document.createElement("audio");
-
-  audio.controls = true;
-  audio.src = message.audio_url;
-  audio.style.display = "block";
-  audio.style.width = "250px";
-
-  item.textContent =
-    message.sender_id === currentUser.id
-      ? "🎤 You sent a voice message"
-      : "🎤 Voice message";
-
-  item.appendChild(audio);
-
-} else {
-
-  item.textContent =
-    (message.sender_id === currentUser.id ? "You: " : "Message: ")
-    + message.content;
-
+  loadMessages();
 }
-    const messageDate = document.createElement("small");
-
-messageDate.textContent =
-  new Date(message.created_at).toLocaleString();
-
-item.appendChild(messageDate);
-    if (message.sender_id === currentUser.id) {
-
-  const readStatus = document.createElement("small");
-
-  readStatus.style.display = "block";
-  readStatus.style.textAlign = "right";
-
-  readStatus.textContent = message.is_read
-    ? "✓✓ Seen"
-    : "✓ Sent";
-
-  item.appendChild(readStatus);
-}
-if (message.sender_id === currentUser.id) {
-
-  const deleteButton = document.createElement("button");
-
-  deleteButton.textContent = "🗑️ Delete";
-deleteButton.style.display = "block";
-deleteButton.style.visibility = "visible";
-deleteButton.style.margin = "8px";
-
-  deleteButton.onclick = async function() {
-
-    if (!confirm("Delete this message?")) {
-      return;
-    }
-
-    const { error } = await supabaseClient
-      .from("messages")
-      .delete()
-      .eq("id", message.id);
-
-    if (error) {
-      alert("Delete failed: " + error.message);
-      return;
-    }
-
-    loadMessages();
-  };
 
   item.appendChild(deleteButton);
 }
