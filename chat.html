@@ -181,7 +181,29 @@ async function sendMessage() {
   .select("user_id")
   .eq("username", username)
   .maybeSingle();
+if (receiver) {
 
+  const { data: profile } = await supabaseClient
+    .from("profiles")
+    .select("last_seen")
+    .eq("user_id", receiver.user_id)
+    .maybeSingle();
+
+  const status = document.getElementById("userStatus");
+
+  if (profile && profile.last_seen) {
+
+    const lastSeen = new Date(profile.last_seen).getTime();
+    const isOnline = Date.now() - lastSeen < 60000;
+
+    status.textContent = isOnline
+      ? "🟢 Online"
+      : "⚫ Offline";
+
+  } else {
+    status.textContent = "⚫ Offline";
+  }
+}
   if (receiverError || !receiver) {
     alert("User not found.");
     return;
