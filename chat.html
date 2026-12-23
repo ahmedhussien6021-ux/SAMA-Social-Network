@@ -111,9 +111,27 @@ oninput="sendTypingStatus()"></textarea>
 </button>
 
 <div id="emojiPicker" style="display:none; padding:10px;">
-  😀 😂 🥰 😍 😎 😢 😡
-  ❤️ 💙 💚 💛 💜
-  👍 👎 👏 🙏 🔥 🎉
+
+  <button onclick="addEmoji('😀')">😀</button>
+  <button onclick="addEmoji('😂')">😂</button>
+  <button onclick="addEmoji('🥰')">🥰</button>
+  <button onclick="addEmoji('😍')">😍</button>
+  <button onclick="addEmoji('😎')">😎</button>
+  <button onclick="addEmoji('😢')">😢</button>
+  <button onclick="addEmoji('😡')">😡</button>
+
+  <button onclick="addEmoji('❤️')">❤️</button>
+  <button onclick="addEmoji('💙')">💙</button>
+  <button onclick="addEmoji('💚')">💚</button>
+  <button onclick="addEmoji('💛')">💛</button>
+  <button onclick="addEmoji('💜')">💜</button>
+
+  <button onclick="addEmoji('👍')">👍</button>
+  <button onclick="addEmoji('👏')">👏</button>
+  <button onclick="addEmoji('🙏')">🙏</button>
+  <button onclick="addEmoji('🔥')">🔥</button>
+  <button onclick="addEmoji('🎉')">🎉</button>
+
 </div>
 <label>📷 Send Photo</label>
 <input
@@ -389,7 +407,19 @@ async function startRecording() {
   document.getElementById("recordButton").disabled = false;
   document.getElementById("stopButton").disabled = true;
 }
+function toggleEmojiPicker() {
+  const picker = document.getElementById("emojiPicker");
 
+  picker.style.display =
+    picker.style.display === "none" ? "block" : "none";
+}
+
+function addEmoji(emoji) {
+  const messageBox = document.getElementById("messageText");
+
+  messageBox.value += emoji;
+  messageBox.focus();
+}
 async function sendMessage() {
 
   const username =
