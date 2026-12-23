@@ -464,6 +464,48 @@ function showEmojiCategory(category) {
   });
 
 }
+  function searchEmoji() {
+
+  const search =
+    document.getElementById("emojiSearch").value.toLowerCase();
+
+  const list = document.getElementById("emojiList");
+
+  list.innerHTML = "";
+
+  const allEmojis = Object.values(emojiCategories).join(" ").split(" ");
+
+  const keywords = {
+    love: ["❤️", "💕", "😍", "🥰", "💖"],
+    happy: ["😀", "😃", "😄", "😊", "😂"],
+    football: ["⚽"],
+    car: ["🚗", "🚕", "🚙"],
+    food: ["🍔", "🍕", "🍟", "🍎"]
+  };
+
+  let results = [];
+
+  if (keywords[search]) {
+    results = keywords[search];
+  } else {
+    results = allEmojis;
+  }
+
+  results.forEach(emoji => {
+
+    const button = document.createElement("button");
+
+    button.textContent = emoji;
+
+    button.onclick = function() {
+      addEmoji(emoji);
+    };
+
+    list.appendChild(button);
+
+  });
+
+}
 async function sendMessage() {
 
   const username =
