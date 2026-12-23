@@ -614,15 +614,7 @@ if (videoFile) {
     .from("chat-images")
     .getPublicUrl(filePath);
 
-  imageUrl = urlData.publicUrl;
-}
-
-    const { data: urlData } = supabaseClient
-      .storage
-      .from("chat-images")
-      .getPublicUrl(filePath);
-
-    imageUrl = urlData.publicUrl;
+imageUrl = urlData.publicUrl;
   }
 
   const { error } = await supabaseClient
