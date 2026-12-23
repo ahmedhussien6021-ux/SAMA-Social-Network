@@ -487,11 +487,12 @@ if (videoFile) {
   const { error } = await supabaseClient
     .from("messages")
     .insert({
-      sender_id: currentUser.id,
-      receiver_id: receiver.user_id,
-      content: content || "📷 Photo",
-      image_url: imageUrl
-    });
+  sender_id: currentUser.id,
+  receiver_id: receiver.user_id,
+  content: content || (videoUrl ? "🎥 Video" : "📷 Photo"),
+  image_url: imageUrl,
+  video_url: videoUrl
+});
 
   if (error) {
     alert("Message failed: " + error.message);
