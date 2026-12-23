@@ -547,9 +547,15 @@ async function loadMessages() {
       photo.src = message.image_url;
       photo.alt = "Chat photo";
       photo.style.display = "block";
-      photo.style.maxWidth = "220px";
-      photo.style.width = "100%";
-      photo.style.height = "auto";
+      photo.style.maxWidth = "280px";
+photo.style.width = "100%";
+photo.style.height = "auto";
+photo.style.objectFit = "cover";
+photo.style.cursor = "pointer";
+
+photo.onclick = function() {
+  window.open(message.image_url, "_blank");
+};
       photo.style.borderRadius = "12px";
       photo.style.marginTop = "8px";
 
