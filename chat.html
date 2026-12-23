@@ -617,24 +617,6 @@ if (videoFile) {
   imageUrl = urlData.publicUrl;
 }
 
-    if (imageFile.size > 5 * 1024 * 1024) {
-      alert("Image must be less than 5 MB.");
-      return;
-    }
-
-    const filePath =
-      currentUser.id + "/" + Date.now() + "-" + imageFile.name;
-
-    const { error: uploadError } = await supabaseClient
-      .storage
-      .from("chat-images")
-      .upload(filePath, imageFile);
-
-    if (uploadError) {
-      alert("Photo upload failed: " + uploadError.message);
-      return;
-    }
-
     const { data: urlData } = supabaseClient
       .storage
       .from("chat-images")
