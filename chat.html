@@ -742,7 +742,10 @@ photo.onclick = function() {
       const downloadButton = document.createElement("a");
 
 downloadButton.href = message.image_url;
-downloadButton.download = "SAMA-Photo.jpg";
+downloadButton.download =
+  message.image_url.toLowerCase().includes(".gif")
+    ? "SAMA-GIF.gif"
+    : "SAMA-Photo.jpg";
 downloadButton.textContent = "⬇️ Download Photo";
 
 downloadButton.style.display = "block";
