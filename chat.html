@@ -617,7 +617,33 @@ downloadButton.style.fontWeight = "bold";
 
 item.appendChild(downloadButton);
     }
+if (message.video_url) {
 
+  const video = document.createElement("video");
+
+  video.src = message.video_url;
+  video.controls = true;
+  video.playsInline = true;
+
+  video.style.display = "block";
+  video.style.width = "100%";
+  video.style.maxWidth = "280px";
+  video.style.borderRadius = "12px";
+  video.style.marginTop = "8px";
+
+  item.appendChild(video);
+
+  const videoDownload = document.createElement("a");
+
+  videoDownload.href = message.video_url;
+  videoDownload.download = "SAMA-Video.mp4";
+  videoDownload.textContent = "⬇️ Download Video";
+
+  videoDownload.style.display = "block";
+  videoDownload.style.marginTop = "8px";
+
+  item.appendChild(videoDownload);
+}
     if (message.receiver_id === currentUser.id && !message.is_read) {
 
       await supabaseClient
