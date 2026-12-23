@@ -584,16 +584,36 @@ if (videoFile) {
 }
   if (imageFile) {
 
-  if (
-  !imageFile.type.startsWith("image/") &&
-  imageFile.type !== "image/gif"
-) {
-  alert("Please select an image or GIF.");
-  return;
+  if (!imageFile.type.startsWith("image/")) {
+    alert("Please select an image or GIF.");
+    return;
+  }
+
+  if (imageFile.size > 5 * 1024 * 1024) {
+    alert("Image must be less than 5 MB.");
+    return;
+  }
+
+  const filePath =
+    currentUser.id + "/" + Date.now() + "-" + imageFile.name;
+
+  const { error: uploadError } = await supabaseClient
+    .storage
+    .from("chat-images")
+    .upload(filePath, imageFile);
+
+  if (uploadError) {
+    alert("Photo upload failed: " + uploadError.message);
+    return;
+  }
+
+  const { data: urlData } = supabaseClient
+    .storage
+    .from("chat-images")
+    .getPublicUrl(filePath);
+
+  imageUrl = urlData.publicUrl;
 }
-      alert("Please select an image.");
-      return;
-    }
 
     if (imageFile.size > 5 * 1024 * 1024) {
       alert("Image must be less than 5 MB.");
