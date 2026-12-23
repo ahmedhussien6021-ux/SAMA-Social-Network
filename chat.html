@@ -417,7 +417,40 @@ const videoFile =
   }
 
   let imageUrl = null;
+let videoUrl = null;
 
+if (videoFile) {
+
+  if (!videoFile.type.startsWith("video/")) {
+    alert("Please select a video.");
+    return;
+  }
+
+  if (videoFile.size > 50 * 1024 * 1024) {
+    alert("Video must be less than 50 MB.");
+    return;
+  }
+
+  const videoPath =
+    currentUser.id + "/" + Date.now() + "-" + videoFile.name;
+
+  const { error: videoUploadError } = await supabaseClient
+    .storage
+    .from("chat-videos")
+    .upload(videoPath, videoFile);
+
+  if (videoUploadError) {
+    alert("Video upload failed: " + videoUploadError.message);
+    return;
+  }
+
+  const { data: videoData } = supabaseClient
+    .storage
+    .from("chat-videos")
+    .getPublicUrl(videoPath);
+
+  videoUrl = videoData.publicUrl;
+}
   if (imageFile) {
 
     if (!imageFile.type.startsWith("image/")) {
