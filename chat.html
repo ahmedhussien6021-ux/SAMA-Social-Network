@@ -406,10 +406,15 @@ const videoFile =
       .eq("username", username)
       .maybeSingle();
 
-  if (receiverError || !receiver) {
-    alert("User not found.");
+if (receiverError) {
+    alert("User search error: " + receiverError.message);
     return;
-  }
+}
+
+if (!receiver) {
+    alert("Username not found. Check the exact username.");
+    return;
+}
 
   if (receiver.user_id === currentUser.id) {
     alert("You cannot message yourself.");
