@@ -392,7 +392,8 @@ async function sendMessage() {
 
   const imageFile =
     document.getElementById("chatImage").files[0];
-
+const videoFile =
+  document.getElementById("chatVideo").files[0];
   if (!username || (!content && !imageFile)) {
     alert("Enter a message or select a photo.");
     return;
