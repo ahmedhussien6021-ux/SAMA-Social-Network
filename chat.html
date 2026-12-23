@@ -112,25 +112,18 @@ oninput="sendTypingStatus()"></textarea>
 
 <div id="emojiPicker" style="display:none; padding:10px;">
 
-  <button onclick="addEmoji('😀')">😀</button>
-  <button onclick="addEmoji('😂')">😂</button>
-  <button onclick="addEmoji('🥰')">🥰</button>
-  <button onclick="addEmoji('😍')">😍</button>
-  <button onclick="addEmoji('😎')">😎</button>
-  <button onclick="addEmoji('😢')">😢</button>
-  <button onclick="addEmoji('😡')">😡</button>
+  <button onclick="showEmojiCategory('smileys')">😀 ፊት</button>
+  <button onclick="showEmojiCategory('hearts')">❤️ ልብ</button>
+  <button onclick="showEmojiCategory('hands')">👍 እጅ</button>
+  <button onclick="showEmojiCategory('sports')">⚽ ስፖርት</button>
+  <button onclick="showEmojiCategory('food')">🍔 ምግብ</button>
+  <button onclick="showEmojiCategory('vehicles')">🚗 መኪና</button>
+  <button onclick="showEmojiCategory('animals')">🐶 እንስሳት</button>
+  <button onclick="showEmojiCategory('nature')">🌍 ተፈጥሮ</button>
+  <button onclick="showEmojiCategory('objects')">🎉 ነገሮች</button>
+  <button onclick="showEmojiCategory('flags')">🇪🇹 ባንዲራ</button>
 
-  <button onclick="addEmoji('❤️')">❤️</button>
-  <button onclick="addEmoji('💙')">💙</button>
-  <button onclick="addEmoji('💚')">💚</button>
-  <button onclick="addEmoji('💛')">💛</button>
-  <button onclick="addEmoji('💜')">💜</button>
-
-  <button onclick="addEmoji('👍')">👍</button>
-  <button onclick="addEmoji('👏')">👏</button>
-  <button onclick="addEmoji('🙏')">🙏</button>
-  <button onclick="addEmoji('🔥')">🔥</button>
-  <button onclick="addEmoji('🎉')">🎉</button>
+  <div id="emojiList"></div>
 
 </div>
 <label>📷 Send Photo</label>
@@ -419,6 +412,51 @@ function addEmoji(emoji) {
 
   messageBox.value += emoji;
   messageBox.focus();
+}
+  const emojiCategories = {
+
+  smileys: "😀 😃 😄 😁 😆 😂 🤣 😊 😍 🥰 😎 😢 😭 😡 🤔 😴 😇 🙃 😉",
+
+  hearts: "❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 💕 💞 💓 💗 💖",
+
+  hands: "👍 👎 👏 🙌 🙏 🤝 👋 ✋ 🖐️ ✌️ 🤞 🤟 💪",
+
+  sports: "⚽ 🏀 🏈 ⚾ 🎾 🏐 🏓 🏸 🥊 🏆 🏅",
+
+  food: "🍎 🍌 🍇 🍉 🍓 🍔 🍕 🍟 🌭 🍗 🍰 🍩 ☕ 🥤",
+
+  vehicles: "🚗 🚕 🚌 🚎 🚓 🚑 🚒 🚚 🚲 🏍️ ✈️ 🚀 🚢",
+
+  animals: "🐶 🐱 🐭 🐰 🦁 🐯 🐸 🐵 🐼 🐻 🐘 🦒 🐦",
+
+  nature: "🌍 🌎 🌏 🌞 🌙 ⭐ 🌈 ☀️ 🌧️ ❄️ 🌸 🌹 🌳",
+
+  objects: "🎉 🎁 🎈 🎂 📱 💻 📷 🎵 🎧 🔑 💡 📚",
+
+  flags: "🇪🇹 🇺🇸 🇬🇧 🇨🇦 🇰🇪 🇺🇬 🇸🇦 🇦🇪 🇫🇷 🇩🇪 🇨🇳 🇯🇵"
+
+};
+
+function showEmojiCategory(category) {
+
+  const list = document.getElementById("emojiList");
+
+  list.innerHTML = "";
+
+  emojiCategories[category].split(" ").forEach(emoji => {
+
+    const button = document.createElement("button");
+
+    button.textContent = emoji;
+
+    button.onclick = function() {
+      addEmoji(emoji);
+    };
+
+    list.appendChild(button);
+
+  });
+
 }
 async function sendMessage() {
 
