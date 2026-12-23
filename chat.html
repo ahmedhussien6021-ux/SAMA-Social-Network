@@ -106,7 +106,15 @@ id="messageText"
 placeholder="Write your message..."
 oninput="sendTypingStatus()"></textarea>
   <br><br>
+<button onclick="toggleEmojiPicker()">
+  😊 Emoji
+</button>
 
+<div id="emojiPicker" style="display:none; padding:10px;">
+  😀 😂 🥰 😍 😎 😢 😡
+  ❤️ 💙 💚 💛 💜
+  👍 👎 👏 🙏 🔥 🎉
+</div>
 <label>📷 Send Photo</label>
 <input
   type="file"
