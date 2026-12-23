@@ -560,6 +560,18 @@ photo.onclick = function() {
       photo.style.marginTop = "8px";
 
       item.appendChild(photo);
+      const downloadButton = document.createElement("a");
+
+downloadButton.href = message.image_url;
+downloadButton.download = "SAMA-Photo.jpg";
+downloadButton.textContent = "⬇️ Download Photo";
+
+downloadButton.style.display = "block";
+downloadButton.style.marginTop = "8px";
+downloadButton.style.color = "#123A70";
+downloadButton.style.fontWeight = "bold";
+
+item.appendChild(downloadButton);
     }
 
     if (message.receiver_id === currentUser.id && !message.is_read) {
