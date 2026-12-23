@@ -122,7 +122,13 @@ oninput="sendTypingStatus()"></textarea>
   <button onclick="showEmojiCategory('nature')">🌍 ተፈጥሮ</button>
   <button onclick="showEmojiCategory('objects')">🎉 ነገሮች</button>
   <button onclick="showEmojiCategory('flags')">🇪🇹 ባንዲራ</button>
-
+<input
+  type="text"
+  id="emojiSearch"
+  placeholder="Search Emoji..."
+  oninput="searchEmoji()"
+  style="width:90%; padding:10px; margin:10px 0;"
+>
   <div id="emojiList"></div>
 
 </div>
