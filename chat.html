@@ -582,7 +582,13 @@ if (videoFile) {
 }
   if (imageFile) {
 
-    if (!imageFile.type.startsWith("image/")) {
+  if (
+  !imageFile.type.startsWith("image/") &&
+  imageFile.type !== "image/gif"
+) {
+  alert("Please select an image or GIF.");
+  return;
+}
       alert("Please select an image.");
       return;
     }
