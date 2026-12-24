@@ -239,7 +239,9 @@ async function initializeChat() {
 
   currentUser = data.user;
   alert("SAMA Chat started!");
- await updateMyStatus();
+ updateMyStatus().catch(error => {
+  console.log("Status error:", error.message);
+});
 showMyStatus();
 
 presenceTimer = setInterval(updateMyStatus, 30000);
