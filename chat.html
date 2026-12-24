@@ -184,10 +184,31 @@ SUPABASE_KEY
 );
 
 let currentUser = null;
-  let presenceTimer = null;
-
+let presenceTimer = null;
 async function updateMyStatus() {
 
+  if (!currentUser) return;
+
+  const { error } = await supabaseClient
+    .from("profiles")
+    .update({
+      last_seen: new Date().toISOString()
+    })
+    .eq("user_id", currentUser.id);
+
+  if (error) {
+    console.log("Status update failed:", error.message);
+  } else {
+    console.log("Status updated successfully");
+  }
+}
+function showMyStatus() {
+  const status = document.getElementById("userStatus");
+
+  if (status) {
+    status.innerHTML = "🟢 Online";
+  }
+}
   if (!currentUser) return;
 
   const { error } = await supabaseClient
