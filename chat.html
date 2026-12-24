@@ -245,7 +245,7 @@ async function initializeChat() {
 showMyStatus();
 
 presenceTimer = setInterval(updateMyStatus, 30000);
-
+document.getElementById("messages").innerHTML = "Ready to load messages.";
 loadMessages().catch(error => {
   alert("Loading messages error: " + error.message);
 });
