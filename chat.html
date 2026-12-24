@@ -243,11 +243,15 @@ loadMessages().catch(error => {
     {
       event: "INSERT",
       schema: "public",
-      table: "messages",
-      filter: "receiver_id=eq." + currentUser.id
+      table: "messages"
     },
     (payload) => {
-      loadMessages();
+      if (
+        payload.new.sender_id === currentUser.id ||
+        payload.new.receiver_id === currentUser.id
+      ) {
+        loadMessages();
+      }
     }
   )
   .subscribe();
