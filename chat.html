@@ -209,21 +209,6 @@ function showMyStatus() {
     status.innerHTML = "🟢 Online";
   }
 }
-  if (!currentUser) return;
-
-  const { error } = await supabaseClient
-    .from("profiles")
-    .update({
-      last_seen: new Date().toISOString()
-    })
-    .eq("user_id", currentUser.id);
-
-  if (error) {
-    console.log("Status update failed:", error.message);
-  } else {
-    console.log("Status updated successfully");
-  }
-}
 
 
 async function initializeChat() {
