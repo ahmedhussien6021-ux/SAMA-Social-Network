@@ -853,12 +853,10 @@ replyPreview.style.cursor = "pointer";
 };
 let previewText = originalMessage.content || "Media message";
 
-while (/^(?:↩️\s*)?Replying to:\s*/i.test(previewText)) {
-  previewText = previewText.replace(
-    /^(?:↩️\s*)?Replying to:\s*/i,
-    ""
-  );
-}
+previewText = previewText.replace(
+  /^(?:↩️\s*)?Replying to:\s*/i,
+  ""
+).trim();
 
 replyPreview.textContent = "↩️ Replying to: " + previewText;
 
