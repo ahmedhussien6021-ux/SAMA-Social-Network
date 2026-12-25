@@ -632,10 +632,7 @@ async function sendMessage() {
     const username =
     document.getElementById("receiverUsername").value.trim();
   const content =
-  document.getElementById("messageText").value
-    .replace(/^Replying to:.*\n/, "")
-    .trim();
-
+  document.getElementById("messageText").value.trim();
 
   const imageFile =
     document.getElementById("chatImage").files[0];
