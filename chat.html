@@ -629,11 +629,13 @@ function showEmojiCategory(category) {
 }
 async function sendMessage() {
 
-  const username =
+    const username =
     document.getElementById("receiverUsername").value.trim();
-
   const content =
-    document.getElementById("messageText").value.trim();
+  document.getElementById("messageText").value
+    .replace(/^Replying to:.*\n/, "")
+    .trim();
+
 
   const imageFile =
     document.getElementById("chatImage").files[0];
