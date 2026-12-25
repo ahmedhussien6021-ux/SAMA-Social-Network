@@ -872,7 +872,18 @@ replyPreview.style.fontWeight = "600";
     item.appendChild(replyPreview);
   }
 }
+if (message.forwarded_from_id) {
+  const forwardedLabel = document.createElement("div");
 
+  forwardedLabel.textContent = "↪️ Forwarded";
+
+  forwardedLabel.style.fontSize = "12px";
+  forwardedLabel.style.fontWeight = "bold";
+  forwardedLabel.style.color = "#1877f2";
+  forwardedLabel.style.marginBottom = "6px";
+
+  item.appendChild(forwardedLabel);
+}
 const text = document.createElement("div");
 
 let cleanContent = message.content || "";
