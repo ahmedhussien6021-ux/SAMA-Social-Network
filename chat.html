@@ -880,7 +880,7 @@ const text = document.createElement("div");
 let cleanContent = message.content || "";
 
 cleanContent = cleanContent.replace(
-  /^(?:↩️\s*)?Replying to:.*\n?/gim,
+  /^(?:↩️\s*)?Replying to:[^\n]*(?:\n|$)/gim,
   ""
 );
 
