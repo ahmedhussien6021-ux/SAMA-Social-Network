@@ -849,13 +849,9 @@ replyPreview.style.cursor = "pointer";
     });
   }
 };
-    replyPreview.textContent =
-      "↩️ Replying to: " +
-(
-  originalMessage.reply_to_id
-    ? "Previous reply"
-    : (originalMessage.content || "Media message")
-);
+replyPreview.textContent =
+  "↩️ Replying to: " +
+  (originalMessage.content || "Media message");
 
     replyPreview.style.background = "#e8f1ff";
 replyPreview.style.color = "#123A70";
