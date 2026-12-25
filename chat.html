@@ -739,6 +739,7 @@ imageUrl = urlData.publicUrl;
     .insert({
   sender_id: currentUser.id,
   receiver_id: receiver.user_id,
+      reply_to_id: replyingToMessageId,
   content: content || (videoUrl ? "🎥 Video" : "📷 Photo"),
   image_url: imageUrl,
   video_url: videoUrl
