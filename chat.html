@@ -246,16 +246,21 @@ loadMessages().catch(error => {
       table: "messages"
     },
     (payload) => {
-      if (
-        payload.new.sender_id === currentUser.id ||
-        payload.new.receiver_id === currentUser.id
-      ) {
-        loadMessages();
-      }
+  console.log("NEW MESSAGE RECEIVED:", payload.new);
+
+  if (
+    payload.new.sender_id === currentUser.id ||
+    payload.new.receiver_id === currentUser.id
+  ) {
+          loadMessages().catch(error => {
+        console.log("Realtime loading error:", error.message);
+      });
     }
+  }
   )
   .subscribe();
-    setInterval(checkTypingStatus, 2000);
+
+  setInterval(checkTypingStatus, 2000);
 }
 let typingTimer;
 
