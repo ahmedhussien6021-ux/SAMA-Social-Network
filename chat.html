@@ -849,9 +849,16 @@ replyPreview.style.cursor = "pointer";
     });
   }
 };
-replyPreview.textContent =
-  "↩️ Replying to: " +
-  (originalMessage.content || "Media message");
+let previewText = originalMessage.content || "Media message";
+
+while (/^(?:↩️\s*)?Replying to:\s*/i.test(previewText)) {
+  previewText = previewText.replace(
+    /^(?:↩️\s*)?Replying to:\s*/i,
+    ""
+  );
+}
+
+replyPreview.textContent = "↩️ Replying to: " + previewText;
 
     replyPreview.style.background = "#e8f1ff";
 replyPreview.style.color = "#123A70";
