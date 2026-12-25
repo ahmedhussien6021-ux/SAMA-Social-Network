@@ -260,7 +260,27 @@ loadMessages().catch(error => {
   }
   )
   .subscribe();
-
+supabaseClient
+  .channel("read-receipts-realtime")
+  .on(
+    "postgres_changes",
+    {
+      event: "UPDATE",
+      schema: "public",
+      table: "messages"
+    },
+    (payload) => {
+      if (
+        payload.new.sender_id === currentUser.id &&
+        payload.new.is_read === true
+      ) {
+        loadMessages().catch(error => {
+          console.log("Read receipt error:", error.message);
+        });
+      }
+    }
+  )
+  .subscribe();
   setInterval(checkTypingStatus, 2000);
 }
 let typingTimer;
