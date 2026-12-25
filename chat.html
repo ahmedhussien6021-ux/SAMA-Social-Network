@@ -839,10 +839,14 @@ item.className = message.sender_id === currentUser.id
     replyPreview.textContent =
       "↩️ Replying to: " + (originalMessage.content || "Media message");
 
-    replyPreview.style.background = "#dce8f8";
-    replyPreview.style.padding = "8px";
-    replyPreview.style.borderRadius = "8px";
-    replyPreview.style.marginBottom = "8px";
+    replyPreview.style.background = "#e8f1ff";
+replyPreview.style.color = "#123A70";
+replyPreview.style.padding = "10px";
+replyPreview.style.borderRadius = "8px";
+replyPreview.style.marginBottom = "8px";
+replyPreview.style.borderLeft = "4px solid #1877f2";
+replyPreview.style.fontSize = "13px";
+replyPreview.style.fontWeight = "600";
 
     item.appendChild(replyPreview);
   }
