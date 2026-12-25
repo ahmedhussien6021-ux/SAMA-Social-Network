@@ -1059,6 +1059,21 @@ item.appendChild(editButton);
   };
 
   item.appendChild(deleteButton);
+      const forwardButton = document.createElement("button");
+
+forwardButton.textContent = "📩 Forward";
+
+forwardButton.onclick = async function() {
+
+  const receiverUsername = prompt(
+    "Enter receiver username:"
+  );
+
+  if (!receiverUsername || !receiverUsername.trim()) return;
+
+};
+ 
+item.appendChild(forwardButton);
 }
     box.appendChild(item);
   }
