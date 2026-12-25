@@ -828,9 +828,30 @@ item.className = message.sender_id === currentUser.id
 
     } else {
 
-      const text = document.createElement("div");
-      text.textContent = message.content || "";
-      item.appendChild(text);
+      if (message.reply_to_id) {
+
+  const originalMessage = messages.find(
+    m => m.id === message.reply_to_id
+  );
+
+  if (originalMessage) {
+    const replyPreview = document.createElement("div");
+
+    replyPreview.textContent =
+      "↩️ Replying to: " + (originalMessage.content || "Media message");
+
+    replyPreview.style.background = "#dce8f8";
+    replyPreview.style.padding = "8px";
+    replyPreview.style.borderRadius = "8px";
+    replyPreview.style.marginBottom = "8px";
+
+    item.appendChild(replyPreview);
+  }
+}
+
+const text = document.createElement("div");
+text.textContent = message.content || "";
+item.appendChild(text);
 
     }
 
