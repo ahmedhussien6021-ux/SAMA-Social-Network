@@ -1005,7 +1005,25 @@ replyButton.onclick = function() {
 
 item.appendChild(replyButton);
     if (message.sender_id === currentUser.id) {
+const editButton = document.createElement("button");
 
+editButton.textContent = "✏️ Edit";
+editButton.onclick = async function() {
+
+  const newText = prompt(
+    "Edit your message:",
+    message.content || ""
+  );
+
+  if (newText === null) return;
+
+  if (!newText.trim()) {
+    alert("Message cannot be empty.");
+    return;
+  }
+
+};
+item.appendChild(editButton);
   const deleteButton = document.createElement("button");
 
   deleteButton.textContent = "🗑️ Delete";
