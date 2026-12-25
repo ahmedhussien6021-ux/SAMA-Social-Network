@@ -804,12 +804,9 @@ async function loadMessages() {
   for (const message of messages) {
 
     const item = document.createElement("div");
-
-    item.style.padding = "10px";
-    item.style.margin = "8px";
-    item.style.borderRadius = "10px";
-    item.style.background =
-      message.sender_id === currentUser.id ? "#dcecff" : "#eeeeee";
+item.className = message.sender_id === currentUser.id
+  ? "message sent"
+  : "message received";
 
     item.textContent =
       message.sender_id === currentUser.id ? "You: " : "Message: ";
