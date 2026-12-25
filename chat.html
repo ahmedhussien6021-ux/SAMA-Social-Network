@@ -1070,7 +1070,39 @@ forwardButton.onclick = async function() {
   );
 
   if (!receiverUsername || !receiverUsername.trim()) return;
+const { data: receiver, error: receiverError } =
+  await supabaseClient
+    .from("profiles")
+    .select("user_id")
+    .eq("username", receiverUsername.trim())
+    .maybeSingle();
 
+if (receiverError || !receiver) {
+  alert("Username not found.");
+  return;
+}
+
+if (receiver.user_id === currentUser.id) {
+  alert("You cannot forward to yourself.");
+  return;
+}
+
+const { error } = await supabaseClient
+  .from("messages")
+  .insert({
+    sender_id: currentUser.id,
+    receiver_id: receiver.user_id,
+    content: message.content || "Forwarded message",
+    image_url: message.image_url,
+    video_url: message.video_url
+  });
+
+if (error) {
+  alert("Forward failed: " + error.message);
+  return;
+}
+
+alert("Message forwarded successfully!");
 };
  
 item.appendChild(forwardButton);
