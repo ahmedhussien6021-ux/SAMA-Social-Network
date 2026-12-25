@@ -936,8 +936,12 @@ item.appendChild(receipt);
 replyButton.textContent = "↩️ Reply";
 
 replyButton.onclick = function() {
-  document.getElementById("message").value =
+
+  replyingToMessageId = message.id;
+
+  document.getElementById("messageText").value =
     "Replying to: " + message.content + "\n";
+
 };
 
 item.appendChild(replyButton);
