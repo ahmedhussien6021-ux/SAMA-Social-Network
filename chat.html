@@ -830,7 +830,7 @@ item.className = message.sender_id === currentUser.id
       if (message.reply_to_id) {
 
   const originalMessage = messages.find(
-    m => m.id === message.reply_to_id
+   m => String(m.id) === String(message.reply_to_id) 
   );
 
   if (originalMessage) {
