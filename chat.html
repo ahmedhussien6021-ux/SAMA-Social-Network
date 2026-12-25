@@ -874,7 +874,16 @@ replyPreview.style.fontWeight = "600";
 }
 
 const text = document.createElement("div");
-text.textContent = message.content || "";
+
+let cleanContent = message.content || "";
+
+cleanContent = cleanContent.replace(
+  /^(?:↩️\s*)?Replying to:.*\n?/gim,
+  ""
+);
+
+text.textContent = cleanContent.trim();
+
 item.appendChild(text);
 
     }
