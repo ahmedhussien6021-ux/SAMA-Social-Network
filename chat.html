@@ -930,6 +930,31 @@ messageTime.style.marginTop = "5px";
 
 item.appendChild(messageTime);
 item.appendChild(receipt);
+    if (message.sender_id === currentUser.id) {
+
+  const deleteButton = document.createElement("button");
+
+  deleteButton.textContent = "🗑️ Delete";
+
+  deleteButton.onclick = async function() {
+
+    if (!confirm("Delete this message?")) return;
+
+    const { error } = await supabaseClient
+      .from("messages")
+      .delete()
+      .eq("id", message.id);
+
+    if (error) {
+      alert("Delete failed: " + error.message);
+      return;
+    }
+
+    await loadMessages();
+  };
+
+  item.appendChild(deleteButton);
+}
     box.appendChild(item);
   }
 }
