@@ -915,7 +915,20 @@ receipt.style.fontSize = "12px";
 receipt.style.color = message.sender_id === currentUser.id ? "#FFD700" : "#123A70";
 receipt.style.fontWeight = "bold";
 receipt.style.textAlign = "right";
+const messageTime = document.createElement("div");
 
+messageTime.textContent = new Date(message.created_at)
+  .toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+
+messageTime.style.fontSize = "11px";
+messageTime.style.opacity = "0.8";
+messageTime.style.textAlign = "right";
+messageTime.style.marginTop = "5px";
+
+item.appendChild(messageTime);
 item.appendChild(receipt);
     box.appendChild(item);
   }
