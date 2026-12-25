@@ -806,6 +806,7 @@ async function loadMessages() {
   for (const message of messages) {
 
     const item = document.createElement("div");
+    item.id = "message-" + message.id;
 item.className = message.sender_id === currentUser.id
   ? "message sent"
   : "message received";
@@ -835,7 +836,19 @@ item.className = message.sender_id === currentUser.id
 
     if (originalMessage) {
     const replyPreview = document.createElement("div");
+replyPreview.style.cursor = "pointer";
+      replyPreview.onclick = function() {
+  const targetMessage = document.getElementById(
+    "message-" + originalMessage.id
+  );
 
+  if (targetMessage) {
+    targetMessage.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
+};
     replyPreview.textContent =
       "↩️ Replying to: " +
 (
