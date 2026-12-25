@@ -1021,7 +1021,20 @@ editButton.onclick = async function() {
     alert("Message cannot be empty.");
     return;
   }
+const { error } = await supabaseClient
+  .from("messages")
+  .update({
+    content: newText.trim()
+  })
+  .eq("id", message.id)
+  .eq("sender_id", currentUser.id);
 
+if (error) {
+  alert("Edit failed: " + error.message);
+  return;
+}
+
+await loadMessages();
 };
 item.appendChild(editButton);
   const deleteButton = document.createElement("button");
