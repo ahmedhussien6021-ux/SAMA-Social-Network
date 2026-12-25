@@ -912,7 +912,8 @@ if (message.sender_id === currentUser.id) {
 }
 
 receipt.style.fontSize = "12px";
-receipt.style.color = message.sender_id === currentUser.id ? "#ffffff" : "#123A70";
+receipt.style.color = message.sender_id === currentUser.id ? "#FFD700" : "#123A70";
+receipt.style.fontWeight = "bold";
 receipt.style.textAlign = "right";
 
 item.appendChild(receipt);
