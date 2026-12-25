@@ -963,8 +963,12 @@ replyButton.onclick = function() {
 
   replyingToMessageId = message.id;
 
-  document.getElementById("messageText").value =
-    "Replying to: " + message.content + "\n";
+  document.getElementById("messageText").value = "";
+
+  document.getElementById("messageText").placeholder =
+    "Replying to: " + (message.content || "Media message");
+
+  document.getElementById("messageText").focus();
 
 };
 
