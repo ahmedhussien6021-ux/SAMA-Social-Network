@@ -803,14 +803,27 @@ if (message.video_url) {
   item.appendChild(videoDownload);
 }
     if (message.receiver_id === currentUser.id && !message.is_read) {
+  const { error: readError } = await supabaseClient
+    .from("messages")
+    .update({ is_read: true })
+    .eq("id", message.id);
 
-      await supabaseClient
-        .from("messages")
-        .update({ is_read: true })
-        .eq("id", message.id);
+  if (!readError) {
+    message.is_read = true;
+  }
+}
 
-    }
+const receipt = document.createElement("div");
 
+if (message.sender_id === currentUser.id) {
+  receipt.textContent = message.is_read ? "✓✓ Seen" : "✓ Sent";
+}
+
+receipt.style.fontSize = "12px";
+receipt.style.color = "#123A70";
+receipt.style.textAlign = "right";
+
+item.appendChild(receipt);
     box.appendChild(item);
   }
 }
