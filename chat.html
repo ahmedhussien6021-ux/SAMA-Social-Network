@@ -930,6 +930,16 @@ messageTime.style.marginTop = "5px";
 
 item.appendChild(messageTime);
 item.appendChild(receipt);
+    const replyButton = document.createElement("button");
+
+replyButton.textContent = "↩️ Reply";
+
+replyButton.onclick = function() {
+  document.getElementById("message").value =
+    "Replying to: " + message.content + "\n";
+};
+
+item.appendChild(replyButton);
     if (message.sender_id === currentUser.id) {
 
   const deleteButton = document.createElement("button");
