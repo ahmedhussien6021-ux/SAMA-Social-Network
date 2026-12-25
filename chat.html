@@ -749,6 +749,8 @@ imageUrl = urlData.publicUrl;
     return;
   }
 replyingToMessageId = null;
+  document.getElementById("messageText").placeholder =
+  "Write a message...";
   document.getElementById("messageText").value = "";
   document.getElementById("chatImage").value = "";
 document.getElementById("chatVideo").value = "";
