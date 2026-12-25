@@ -1105,7 +1105,7 @@ const { error } = await supabaseClient
     receiver_id: receiver.user_id,
     content: message.content || "Forwarded message",
     image_url: message.image_url,
-    video_url: message.video_url
+    video_url: message.video_url,
     forwarded_from_id: message.id
   });
 
