@@ -135,7 +135,18 @@ reportedUsers.forEach(user => {
   reports.forEach(report => {
     const card = document.createElement("div");
     card.className = "card";
+const reportedUser = usersMap[report.reported_user_id];
 
+const userInfo = document.createElement("p");
+
+userInfo.textContent =
+  "Reported User: @" +
+  (reportedUser?.username || "Unknown") +
+  " (" +
+  (reportedUser?.full_name || "No name") +
+  ")";
+
+card.appendChild(userInfo);
     const reason = document.createElement("p");
     reason.textContent = "Reason: " + report.reason;
 
