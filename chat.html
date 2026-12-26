@@ -937,6 +937,26 @@ const reactionBox = document.createElement("div");
 });
 
 item.appendChild(reactionBox);
+      const savedReactions = message.reactions || {};
+
+const reactionSummary = document.createElement("div");
+
+reactionSummary.style.marginTop = "5px";
+reactionSummary.style.fontSize = "14px";
+
+const reactionCounts = {};
+
+Object.values(savedReactions).forEach(emoji => {
+  reactionCounts[emoji] = (reactionCounts[emoji] || 0) + 1;
+});
+
+Object.entries(reactionCounts).forEach(([emoji, count]) => {
+  const span = document.createElement("span");
+  span.textContent = emoji + " " + count + " ";
+  reactionSummary.appendChild(span);
+});
+
+item.appendChild(reactionSummary);
     }
 
     if (message.image_url) {
