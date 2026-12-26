@@ -227,9 +227,6 @@ document.getElementById("logoutButton").addEventListener("click", async () => {
   message.textContent = "You have logged out.";
 });
 
-client.auth.onAuthStateChange((event, session) => {
-  if (session) showAccount(session.user);
-});
 </script>
 </body>
 </html>
