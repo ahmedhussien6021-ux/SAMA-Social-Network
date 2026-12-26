@@ -297,7 +297,55 @@ function showMyStatus() {
   }
 }
 
+async function blockUser() {
 
+  const username =
+    document.getElementById("receiverUsername").value.trim();
+
+  if (!username) {
+    alert("Enter username to block.");
+    return;
+  }
+
+  const { data: receiver, error: receiverError } =
+    await supabaseClient
+      .from("profiles")
+      .select("user_id, username")
+      .eq("username", username)
+      .maybeSingle();
+
+  if (receiverError || !receiver) {
+    alert("User not found.");
+    return;
+  }
+
+  if (receiver.user_id === currentUser.id) {
+    alert("You cannot block yourself.");
+    return;
+  }
+
+  const confirmed = confirm("Block @" + username + "?");
+
+  if (!confirmed) return;
+
+  const { error } = await supabaseClient
+    .from("blocked_users")
+    .insert({
+      blocker_id: currentUser.id,
+      blocked_id: receiver.user_id
+    });
+
+  if (error) {
+    if (error.code === "23505") {
+      alert("User already blocked.");
+    } else {
+      alert("Block failed: " + error.message);
+    }
+    return;
+  }
+
+  alert("User blocked successfully.");
+}
 async function initializeChat() {
 alert("INITIALIZE CHAT STARTED");
   const { data, error } =
