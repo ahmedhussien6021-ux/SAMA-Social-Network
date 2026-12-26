@@ -352,6 +352,45 @@ async function blockUser() {
 
   alert("User blocked successfully.");
 }
+  async function unblockUser() {
+
+  const username =
+    document.getElementById("receiverUsername").value.trim();
+
+  if (!username) {
+    alert("Enter username to unblock.");
+    return;
+  }
+
+  const { data: receiver, error: receiverError } =
+    await supabaseClient
+      .from("profiles")
+      .select("user_id")
+      .eq("username", username)
+      .maybeSingle();
+
+  if (receiverError || !receiver) {
+    alert("User not found.");
+    return;
+  }
+
+  const confirmed = confirm("Unblock @" + username + "?");
+
+  if (!confirmed) return;
+
+  const { error } = await supabaseClient
+    .from("blocked_users")
+    .delete()
+    .eq("blocker_id", currentUser.id)
+    .eq("blocked_id", receiver.user_id);
+
+  if (error) {
+    alert("Unblock failed: " + error.message);
+    return;
+  }
+
+  alert("User unblocked successfully.");
+}
 async function initializeChat() {
 alert("INITIALIZE CHAT STARTED");
   const { data, error } =
