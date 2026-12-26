@@ -194,8 +194,27 @@ function showAccount(user) {
   document.getElementById("userEmail").textContent = user.email || "";
 }
 
-client.auth.getSession().then(({ data }) => {
-  if (data.session) showAccount(data.session.user);
+client.auth.getSession().then(async ({ data }) => {
+  if (!data.session) return;
+
+  const user = data.session.user;
+
+  const { data: profile, error } = await client
+    .from("profiles")
+    .select("is_suspended")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (error || profile?.is_suspended === true) {
+    await client.auth.signOut();
+    document.getElementById("account").style.display = "none";
+    message.textContent = error
+      ? "Could not verify account status."
+      : "Your SAMA account has been suspended.";
+    return;
+  }
+
+  showAccount(user);
 });
 
 document.getElementById("logoutButton").addEventListener("click", async () => {
