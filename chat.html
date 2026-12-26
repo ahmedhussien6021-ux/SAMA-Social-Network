@@ -352,9 +352,9 @@ supabaseClient
     },
     (payload) => {
       if (
-        payload.new.sender_id === currentUser.id &&
-        payload.new.is_read === true
-      ) {
+  payload.new.sender_id === currentUser.id ||
+  payload.new.receiver_id === currentUser.id
+) {
         loadMessages().catch(error => {
           console.log("Read receipt error:", error.message);
         });
