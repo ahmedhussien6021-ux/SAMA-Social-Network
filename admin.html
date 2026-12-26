@@ -126,8 +126,38 @@ const supabaseClient = window.supabase.createClient(
     const status = document.createElement("p");
     status.textContent = "Status: " + report.status;
 
-    card.append(reason, details, status);
-    list.appendChild(card);
+    const statusSelect = document.createElement("select");
+
+["pending", "reviewed", "resolved"].forEach(value => {
+  const option = document.createElement("option");
+  option.value = value;
+  option.textContent = value;
+  if (report.status === value) {
+    option.selected = true;
+  }
+  statusSelect.appendChild(option);
+});
+
+const updateButton = document.createElement("button");
+updateButton.textContent = "Update Status";
+
+updateButton.onclick = async function() {
+  const { error } = await supabaseClient
+    .from("user_reports")
+    .update({ status: statusSelect.value })
+    .eq("id", report.id);
+
+  if (error) {
+    alert("Update failed: " + error.message);
+    return;
+  }
+
+  alert("Report status updated!");
+  loadReports();
+};
+
+card.append(reason, details, status, statusSelect, updateButton);
+list.appendChild(card);
   });
 }
 
