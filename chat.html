@@ -396,6 +396,58 @@ async function blockUser() {
 
   alert("User unblocked successfully.");
 }
+  async function reportUser() {
+
+  const username =
+    document.getElementById("receiverUsername").value.trim();
+
+  if (!username) {
+    alert("Enter username to report.");
+    return;
+  }
+
+  const { data: receiver, error: receiverError } =
+    await supabaseClient
+      .from("profiles")
+      .select("user_id, username")
+      .eq("username", username)
+      .maybeSingle();
+
+  if (receiverError || !receiver) {
+    alert("User not found.");
+    return;
+  }
+
+  if (receiver.user_id === currentUser.id) {
+    alert("You cannot report yourself.");
+    return;
+  }
+
+  const reason = prompt("Why are you reporting this user?");
+
+  if (!reason || !reason.trim()) {
+    return;
+  }
+
+  const confirmed = confirm("Submit report against @" + username + "?");
+
+  if (!confirmed) return;
+
+  const { error } = await supabaseClient
+    .from("user_reports")
+    .insert({
+      reporter_id: currentUser.id,
+      reported_user_id: receiver.user_id,
+      reason: reason.trim()
+    });
+
+  if (error) {
+    alert("Report failed: " + error.message);
+    return;
+  }
+
+  alert("Report submitted successfully.");
+}
 async function initializeChat() {
 alert("INITIALIZE CHAT STARTED");
   const { data, error } =
