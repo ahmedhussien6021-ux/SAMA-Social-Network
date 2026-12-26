@@ -1127,6 +1127,31 @@ item.appendChild(forwardButton);
     box.appendChild(item);
   }
 }
+  function searchMessages() {
+
+  const searchText = document
+    .getElementById("messageSearch")
+    .value
+    .trim()
+    .toLowerCase();
+
+  const messageItems = document.querySelectorAll(
+    "#messages .message"
+  );
+
+  messageItems.forEach(item => {
+
+    const messageText = item.textContent.toLowerCase();
+
+    if (messageText.includes(searchText)) {
+      item.style.display = "";
+    } else {
+      item.style.display = "none";
+    }
+
+  });
+
+}
 initializeChat();
 
 </script>
