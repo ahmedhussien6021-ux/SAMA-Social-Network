@@ -693,7 +693,23 @@ if (!receiver) {
     alert("You cannot message yourself.");
     return;
   }
+const { data: blockedUsers, error: blockCheckError } =
+  await supabaseClient
+    .from("blocked_users")
+    .select("id")
+    .or(
+      `and(blocker_id.eq.${currentUser.id},blocked_id.eq.${receiver.user_id}),and(blocker_id.eq.${receiver.user_id},blocked_id.eq.${currentUser.id})`
+    );
 
+if (blockCheckError) {
+  alert("Block check failed: " + blockCheckError.message);
+  return;
+}
+
+if (blockedUsers && blockedUsers.length > 0) {
+  alert("Messaging is blocked between these users.");
+  return;
+}
   let imageUrl = null;
 let videoUrl = null;
 
