@@ -73,6 +73,65 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
+  async function loadReports() {
+
+  const { data: { user }, error: authError } =
+    await supabaseClient.auth.getUser();
+
+  if (authError || !user) {
+    document.getElementById("reportCount").textContent =
+      "Please login first.";
+    return;
+  }
+
+  const { data: profile } = await supabaseClient
+    .from("profiles")
+    .select("is_admin")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (!profile || profile.is_admin !== true) {
+    document.getElementById("reportCount").textContent =
+      "Access denied. Admin only.";
+    return;
+  }
+
+  const { data: reports, error } = await supabaseClient
+    .from("user_reports")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    document.getElementById("reportCount").textContent =
+      "Error: " + error.message;
+    return;
+  }
+
+  document.getElementById("reportCount").textContent =
+    "Total Reports: " + reports.length;
+
+  const list = document.getElementById("reportsList");
+  list.innerHTML = "";
+
+  reports.forEach(report => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const reason = document.createElement("p");
+    reason.textContent = "Reason: " + report.reason;
+
+    const details = document.createElement("p");
+    details.textContent = "Details: " + (report.details || "None");
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + report.status;
+
+    card.append(reason, details, status);
+    list.appendChild(card);
+  });
+}
+
+loadReports();
 </script>
 </body>
 </html>
