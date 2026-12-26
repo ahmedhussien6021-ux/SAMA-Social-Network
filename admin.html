@@ -1,1 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMA Admin Dashboard</title>
 
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f0f5ff;
+  color: #17345c;
+}
+
+header {
+  background: #123A70;
+  color: white;
+  padding: 18px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.container {
+  max-width: 900px;
+  margin: 25px auto;
+}
+
+.card {
+  background: white;
+  padding: 18px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px #0001;
+}
+
+button {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  background: #123A70;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌐 SAMA Admin Dashboard</h1>
+  <p>Manage User Reports</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>🚩 User Reports</h2>
+    <p id="reportCount">Loading reports...</p>
+  </div>
+
+  <div id="reportsList"></div>
+
+</div>
+
+</body>
+</html>
