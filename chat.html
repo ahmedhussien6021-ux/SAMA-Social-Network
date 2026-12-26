@@ -901,7 +901,23 @@ cleanContent = cleanContent.replace(
 text.textContent = cleanContent.trim();
 
 item.appendChild(text);
+const reactionBox = document.createElement("div");
 
+["❤️", "👍", "😂", "😮", "😢"].forEach(emoji => {
+
+  const reactionButton = document.createElement("button");
+
+  reactionButton.textContent = emoji;
+
+  reactionButton.onclick = function() {
+    addReaction(message.id, emoji);
+  };
+
+  reactionBox.appendChild(reactionButton);
+
+});
+
+item.appendChild(reactionBox);
     }
 
     if (message.image_url) {
