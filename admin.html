@@ -147,6 +147,40 @@ userInfo.textContent =
   ")";
 
 card.appendChild(userInfo);
+    const suspendButton = document.createElement("button");
+
+suspendButton.textContent = reportedUser?.is_suspended
+  ? "Unsuspend User"
+  : "Suspend User";
+
+suspendButton.onclick = async function() {
+
+  const suspend = !reportedUser.is_suspended;
+
+  if (!confirm(
+    suspend
+      ? "Are you sure you want to suspend this user?"
+      : "Are you sure you want to unsuspend this user?"
+  )) return;
+
+  const { error } = await supabaseClient.rpc(
+    "admin_set_user_suspension",
+    {
+      target_user_id: report.reported_user_id,
+      suspend_account: suspend
+    }
+  );
+
+  if (error) {
+    alert("Action failed: " + error.message);
+    return;
+  }
+
+  alert("User status updated successfully!");
+  loadReports();
+};
+
+card.appendChild(suspendButton);
     const reason = document.createElement("p");
     reason.textContent = "Reason: " + report.reason;
 
