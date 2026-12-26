@@ -112,7 +112,26 @@ const supabaseClient = window.supabase.createClient(
 
   const list = document.getElementById("reportsList");
   list.innerHTML = "";
+const userIds = [
+  ...new Set(reports.map(report => report.reported_user_id))
+];
 
+const { data: reportedUsers, error: usersError } =
+  await supabaseClient
+    .from("profiles")
+    .select("user_id, username, full_name")
+    .in("user_id", userIds);
+
+if (usersError) {
+  alert("Could not load reported users: " + usersError.message);
+  return;
+}
+
+const usersMap = {};
+
+reportedUsers.forEach(user => {
+  usersMap[user.user_id] = user;
+});
   reports.forEach(report => {
     const card = document.createElement("div");
     card.className = "card";
