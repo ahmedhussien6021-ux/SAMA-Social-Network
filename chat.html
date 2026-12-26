@@ -632,6 +632,23 @@ function showEmojiCategory(category) {
   });
 
 }
+  async function addReaction(messageId, emoji) {
+
+  const { error } = await supabaseClient.rpc(
+    "add_message_reaction",
+    {
+      p_message_id: messageId,
+      p_emoji: emoji
+    }
+  );
+
+  if (error) {
+    alert("Reaction failed: " + error.message);
+    return;
+  }
+
+  loadMessages();
+}
 async function sendMessage() {
 
     const username =
