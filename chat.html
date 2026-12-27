@@ -1147,6 +1147,13 @@ item.appendChild(reactionSummary);
 
     const photo = document.createElement("img");
     photo.src = signedUrl;
+    photo.onload = function() {
+  console.log("PHOTO LOADED SUCCESSFULLY");
+};
+
+photo.onerror = function() {
+  console.log("PHOTO DISPLAY ERROR");
+};
     photo.alt = "Chat photo";
     photo.style.display = "block";
     photo.style.maxWidth = "280px";
