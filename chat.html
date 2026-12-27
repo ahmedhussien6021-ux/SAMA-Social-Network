@@ -344,6 +344,8 @@ function uploadWithProgress(bucketName, filePath, file) {
         document.getElementById("uploadProgressBar").style.width = percent + "%";
         document.getElementById("uploadProgressText").textContent =
           "Uploading... " + percent + "%";
+
+alert("Upload progress: " + percent + "%");
       },
 
       onSuccess: function() {
