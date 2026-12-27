@@ -323,6 +323,7 @@ const supabaseClient = supabase.createClient(
 SUPABASE_URL,
 SUPABASE_KEY
 );
+  let currentUpload = null;
 function uploadWithProgress(bucketName, filePath, file) {
 
   return new Promise(async (resolve, reject) => {
