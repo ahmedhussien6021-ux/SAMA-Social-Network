@@ -1180,10 +1180,19 @@ item.appendChild(photo);
 }
 
 if (message.video_url) {
+  const { data: signedData, error: signedError } =
+    await supabaseClient
+      .storage
+      .from("chat-videos")
+      .createSignedUrl(message.video_url, 600);
 
+  if (signedError) {
+    console.error("Video access failed:", signedError.message);
+  } else {
+    const signedUrl = signedData.signedUrl;
   const video = document.createElement("video");
 
-  video.src = message.video_url;
+  video.src = signedUrl;
   video.controls = true;
   video.playsInline = true;
 
@@ -1197,7 +1206,7 @@ if (message.video_url) {
 
   const videoDownload = document.createElement("a");
 
-  videoDownload.href = message.video_url;
+videoDownload.href = signedUrl;
   videoDownload.download = "SAMA-Video.mp4";
   videoDownload.textContent = "⬇️ Download Video";
 
