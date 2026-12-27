@@ -377,6 +377,7 @@ const remainingSeconds =
     ? Math.ceil(remainingBytes / speedBytesPerSecond)
     : 0;
         document.getElementById("uploadProgressContainer").style.display = "block";
+        document.getElementById("cancelUploadButton").style.display = "inline-block";
         document.getElementById("uploadProgressBar").style.width = percent + "%";
         document.getElementById("uploadProgressText").textContent =
   "Uploading... " + percent + "% • " +
