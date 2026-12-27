@@ -207,6 +207,18 @@ oninput="sendTypingStatus()"></textarea>
      style="display:none; width:100%; margin:10px 0;">
 
   <div id="uploadProgressText"
+    <button id="cancelUploadButton"
+        onclick="cancelCurrentUpload()"
+        style="display:none;
+               background:#dc3545;
+               color:white;
+               border:none;
+               border-radius:8px;
+               padding:8px 16px;
+               margin-top:8px;
+               cursor:pointer;">
+  ✖ Cancel Upload
+</button>
        style="font-size:14px; margin-bottom:6px;">
     Uploading... 0%
   </div>
