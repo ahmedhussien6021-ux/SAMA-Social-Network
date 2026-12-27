@@ -978,15 +978,20 @@ if (videoFile) {
   const videoPath =
     currentUser.id + "/" + Date.now() + "-" + videoFile.name;
 
-  const { error: videoUploadError } = await supabaseClient
-    .storage
-    .from("chat-videos")
-    .upload(videoPath, videoFile);
+  try {
 
-  if (videoUploadError) {
-    alert("Video upload failed: " + videoUploadError.message);
-    return;
-  }
+  await uploadWithProgress(
+    "chat-videos",
+    videoPath,
+    videoFile
+  );
+
+} catch (error) {
+
+  alert("Video upload failed: " + error.message);
+  return;
+
+}
 
     videoUrl = videoPath;
 }
