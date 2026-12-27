@@ -1142,7 +1142,7 @@ item.appendChild(reactionSummary);
   if (signedError) {
     console.error("Image access failed:", signedError.message);
   } else {
-
+const signedUrl = signedData.signedUrl;
     const photo = document.createElement("img");
 
 photo.src = signedUrl;
