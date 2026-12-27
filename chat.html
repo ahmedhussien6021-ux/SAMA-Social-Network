@@ -354,7 +354,8 @@ function uploadWithProgress(bucketName, filePath, file) {
         reject(error);
       }
     });
-
+document.getElementById("uploadProgressContainer").style.display = "block";
+document.getElementById("uploadProgressText").textContent = "Uploading... 0%";
     upload.start();
   });
 }
