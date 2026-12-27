@@ -1131,50 +1131,46 @@ Object.entries(reactionCounts).forEach(([emoji, count]) => {
 item.appendChild(reactionSummary);
     }
 
-    const { data: signedData, error: signedError } =
-  await supabaseClient
-    .storage
-    .from("chat-images")
-    .createSignedUrl(message.image_url, 600);
+    if (message.image_url) {
 
-if (signedError) {
-  console.error("Image access failed:", signedError.message);
-} else {
+  const { data: signedData, error: signedError } =
+    await supabaseClient
+      .storage
+      .from("chat-images")
+      .createSignedUrl(message.image_url, 600);
 
-  const signedUrl = signedData.signedUrl;
+  if (signedError) {
+    console.error("Image access failed:", signedError.message);
+  } else {
 
-  const photo = document.createElement("img");
-  photo.src = signedUrl;
-  photo.alt = "Chat photo";
-  photo.style.display = "block";
-  photo.style.maxWidth = "280px";
-  photo.style.width = "100%";
-  photo.style.height = "auto";
-  photo.style.objectFit = "cover";
-  photo.style.cursor = "pointer";
-  photo.style.borderRadius = "12px";
-  photo.style.marginTop = "8px";
+    const signedUrl = signedData.signedUrl;
 
-  photo.onclick = function() {
-    window.open(signedUrl, "_blank");
-  };
+    const photo = document.createElement("img");
+    photo.src = signedUrl;
+    photo.alt = "Chat photo";
+    photo.style.display = "block";
+    photo.style.maxWidth = "280px";
+    photo.style.width = "100%";
+    photo.style.height = "auto";
+    photo.style.borderRadius = "12px";
+    photo.style.marginTop = "8px";
 
-  item.appendChild(photo);
+    photo.onerror = function() {
+      console.error("Photo failed to load:", signedUrl);
+      photo.alt = "Photo could not be loaded";
+    };
 
-  const downloadButton = document.createElement("a");
-  downloadButton.href = signedUrl;
-  downloadButton.download =
-    message.image_url.toLowerCase().includes(".gif")
-      ? "SAMA-GIF.gif"
-      : "SAMA-Photo.jpg";
+    item.appendChild(photo);
 
-  downloadButton.textContent = "⬇️ Download Photo";
-  downloadButton.style.display = "block";
-  downloadButton.style.marginTop = "8px";
-  downloadButton.style.color = "#123A70";
-  downloadButton.style.fontWeight = "bold";
+    const downloadButton = document.createElement("a");
+    downloadButton.href = signedUrl;
+    downloadButton.download = "SAMA-Photo.jpg";
+    downloadButton.textContent = "⬇️ Download Photo";
+    downloadButton.style.display = "block";
+    downloadButton.style.marginTop = "8px";
 
-  item.appendChild(downloadButton);
+    item.appendChild(downloadButton);
+  }
 }
 
 if (message.video_url) {
