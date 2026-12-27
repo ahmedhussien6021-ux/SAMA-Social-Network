@@ -761,7 +761,12 @@ async function startRecording() {
 
     document.getElementById("recordStatus").textContent =
       "✅ Voice message sent!";
+document.getElementById("uploadProgressBar").style.width = "0%";
 
+document.getElementById("uploadProgressText").textContent =
+  "Uploading... 0%";
+
+document.getElementById("uploadProgressContainer").style.display = "none";
     loadMessages();
   };
 
