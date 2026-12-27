@@ -351,8 +351,14 @@ function uploadWithProgress(bucketName, filePath, file) {
       },
 
       onSuccess: function() {
-        resolve(filePath);
-      },
+
+  document.getElementById("uploadProgressBar").style.width = "100%";
+
+  document.getElementById("uploadProgressText").textContent =
+    "✅ Upload Complete! 100%";
+
+  resolve(filePath);
+},
 
       onError: function(error) {
         reject(error);
