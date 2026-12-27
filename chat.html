@@ -404,6 +404,24 @@ document.getElementById("uploadProgressText").textContent = "Uploading... 0%";
     currentUpload.start();
   });
 }
+  function cancelCurrentUpload() {
+  if (currentUpload) {
+    currentUpload.abort(true);
+    currentUpload = null;
+
+    document.getElementById("uploadProgressText").textContent =
+      "❌ Upload Cancelled";
+
+    document.getElementById("uploadProgressBar").style.width = "0%";
+    document.getElementById("cancelUploadButton").style.display = "none";
+
+    setTimeout(() => {
+      document.getElementById("uploadProgressContainer").style.display = "none";
+      document.getElementById("uploadProgressText").textContent =
+        "Uploading... 0%";
+    }, 2000);
+  }
+}
 let currentUser = null;
   let replyingToMessageId = null;
 let presenceTimer = null;
