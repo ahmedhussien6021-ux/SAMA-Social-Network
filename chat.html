@@ -1190,6 +1190,13 @@ if (message.video_url) {
   video.src = signedUrl;
   video.controls = true;
   video.playsInline = true;
+    video.addEventListener("dblclick", () => {
+  if (video.requestFullscreen) {
+    video.requestFullscreen();
+  } else if (video.webkitEnterFullscreen) {
+    video.webkitEnterFullscreen();
+  }
+});
 video.preload = "metadata";
   video.style.display = "block";
   video.style.width = "100%";
