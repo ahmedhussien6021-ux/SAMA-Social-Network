@@ -7,7 +7,12 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
-<style>
+<script>
+window.addEventListener("load", function() {
+  alert("TUS check: " + typeof window.tus);
+});
+</script>
+  <style>
 * {
   box-sizing: border-box;
 }
