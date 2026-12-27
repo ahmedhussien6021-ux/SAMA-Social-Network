@@ -994,6 +994,12 @@ async function loadMessages() {
 }
 
   box.innerHTML = "";
+  if (!messages || messages.length === 0) {
+  box.innerHTML = "No messages found.";
+  return;
+}
+
+console.log("Messages loaded:", messages.length);
 
   for (const message of messages) {
 
