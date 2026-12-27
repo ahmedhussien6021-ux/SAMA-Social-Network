@@ -888,12 +888,7 @@ if (videoFile) {
     return;
   }
 
-  const { data: videoData } = supabaseClient
-    .storage
-    .from("chat-videos")
-    .getPublicUrl(videoPath);
-
-  videoUrl = videoData.publicUrl;
+    videoUrl = videoPath;
 }
   if (imageFile) {
 
