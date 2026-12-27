@@ -1143,33 +1143,31 @@ item.appendChild(reactionSummary);
     console.error("Image access failed:", signedError.message);
   } else {
 
-    const signedUrl = signedData.signedUrl;
-
     const photo = document.createElement("img");
-    photo.src = signedUrl;
-    photo.onload = function() {
+
+photo.src = signedUrl;
+photo.alt = "SAMA Chat Photo";
+
+photo.style.display = "block";
+photo.style.width = "auto";
+photo.style.maxWidth = "280px";
+photo.style.maxHeight = "350px";
+photo.style.minHeight = "100px";
+photo.style.height = "auto";
+photo.style.objectFit = "contain";
+photo.style.backgroundColor = "#eeeeee";
+photo.style.borderRadius = "12px";
+photo.style.marginTop = "8px";
+
+photo.onload = function() {
   console.log("PHOTO LOADED SUCCESSFULLY");
 };
 
 photo.onerror = function() {
-  console.log("PHOTO DISPLAY ERROR");
+  console.error("PHOTO DISPLAY ERROR");
 };
-    photo.alt = "SAMA PHOTO TEST";
-photo.style.minHeight = "100px";
-photo.style.border = "3px solid red";
-    photo.style.display = "block";
-    photo.style.maxWidth = "280px";
-    photo.style.width = "100%";
-    photo.style.height = "auto";
-    photo.style.borderRadius = "12px";
-    photo.style.marginTop = "8px";
 
-    photo.onerror = function() {
-      console.error("Photo failed to load:", signedUrl);
-      photo.alt = "Photo could not be loaded";
-    };
-
-    item.appendChild(photo);
+item.appendChild(photo);
 
     const downloadButton = document.createElement("a");
     downloadButton.href = signedUrl;
