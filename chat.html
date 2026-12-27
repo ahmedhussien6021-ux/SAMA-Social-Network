@@ -1068,12 +1068,16 @@ replyingToMessageId = null;
   document.getElementById("chatImage").value = "";
 document.getElementById("chatVideo").value = "";
   alert("Message sent successfully!");
-document.getElementById("uploadProgressBar").style.width = "0%";
+setTimeout(() => {
 
-document.getElementById("uploadProgressText").textContent =
-  "Uploading... 0%";
+  document.getElementById("uploadProgressBar").style.width = "0%";
 
-document.getElementById("uploadProgressContainer").style.display = "none";
+  document.getElementById("uploadProgressText").textContent =
+    "Uploading... 0%";
+
+  document.getElementById("uploadProgressContainer").style.display = "none";
+
+}, 2000);
   loadMessages();
 }
 
