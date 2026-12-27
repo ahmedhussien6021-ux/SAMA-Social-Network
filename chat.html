@@ -715,17 +715,22 @@ async function startRecording() {
     const filePath =
       currentUser.id + "/" +
       receiver.user_id + "/" +
-      Date.now() + ".webm";
+      Date.now() + ".webm"
 
-    const { error: uploadError } = await supabaseClient
-      .storage
-      .from("voice-messages")
-      .upload(filePath, audioBlob);
+    try {
 
-    if (uploadError) {
-      alert("Voice upload failed: " + uploadError.message);
-      return;
-    }
+  await uploadWithProgress(
+    "voice-messages",
+    filePath,
+    audioBlob
+  );
+
+} catch (error) {
+
+  alert("Voice upload failed: " + error.message);
+  return;
+
+}
 
     const { data: urlData, error: urlError } = await supabaseClient
       .storage
