@@ -389,7 +389,8 @@ const remainingSeconds =
       onSuccess: function() {
 
   document.getElementById("uploadProgressBar").style.width = "100%";
-
+  document.getElementById("cancelUploadButton").style.display = "none";
+currentUpload = null;
   document.getElementById("uploadProgressText").textContent =
     "✅ Upload Complete! 100%";
 
