@@ -1125,38 +1125,51 @@ Object.entries(reactionCounts).forEach(([emoji, count]) => {
 item.appendChild(reactionSummary);
     }
 
-    if (message.image_url) {
+    const { data: signedData, error: signedError } =
+  await supabaseClient
+    .storage
+    .from("chat-images")
+    .createSignedUrl(message.image_url, 600);
 
-      const photo = document.createElement("img");
-      photo.src = message.image_url;
-      photo.alt = "Chat photo";
-      photo.style.display = "block";
-      photo.style.maxWidth = "280px";
-photo.style.width = "100%";
-photo.style.height = "auto";
-photo.style.objectFit = "cover";
-photo.style.cursor = "pointer";
+if (signedError) {
+  console.error("Image access failed:", signedError.message);
+} else {
 
-photo.onclick = function() {
-  window.open(message.image_url, "_blank");
-};
-      photo.style.borderRadius = "12px";
-      photo.style.marginTop = "8px";
+  const signedUrl = signedData.signedUrl;
 
-      item.appendChild(photo);
-      const downloadButton = document.createElement("a");
+  const photo = document.createElement("img");
+  photo.src = signedUrl;
+  photo.alt = "Chat photo";
+  photo.style.display = "block";
+  photo.style.maxWidth = "280px";
+  photo.style.width = "100%";
+  photo.style.height = "auto";
+  photo.style.objectFit = "cover";
+  photo.style.cursor = "pointer";
+  photo.style.borderRadius = "12px";
+  photo.style.marginTop = "8px";
 
-downloadButton.href = message.image_url;
-downloadButton.download =
-  message.image_url.toLowerCase().includes(".gif")
-    ? "SAMA-GIF.gif"
-    : "SAMA-Photo.jpg";
-downloadButton.textContent = "⬇️ Download Photo";
+  photo.onclick = function() {
+    window.open(signedUrl, "_blank");
+  };
 
-downloadButton.style.display = "block";
-downloadButton.style.marginTop = "8px";
-downloadButton.style.color = "#123A70";
-downloadButton.style.fontWeight = "bold";
+  item.appendChild(photo);
+
+  const downloadButton = document.createElement("a");
+  downloadButton.href = signedUrl;
+  downloadButton.download =
+    message.image_url.toLowerCase().includes(".gif")
+      ? "SAMA-GIF.gif"
+      : "SAMA-Photo.jpg";
+
+  downloadButton.textContent = "⬇️ Download Photo";
+  downloadButton.style.display = "block";
+  downloadButton.style.marginTop = "8px";
+  downloadButton.style.color = "#123A70";
+  downloadButton.style.fontWeight = "bold";
+
+  item.appendChild(downloadButton);
+}
 
 item.appendChild(downloadButton);
     }
