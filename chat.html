@@ -318,7 +318,6 @@ function uploadWithProgress(bucketName, filePath, file) {
       reject(error || new Error("Please log in again."));
       return;
     }
-    alert("Session is valid");
     alert("TUS library: " + typeof tus);
     const upload = new tus.Upload(file, {
 
