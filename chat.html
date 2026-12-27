@@ -351,8 +351,13 @@ function uploadWithProgress(bucketName, filePath, file) {
   0.1
 );
 
-const uploadSpeed =
-  (bytesUploaded / elapsedSeconds / (1024 * 1024)).toFixed(2);
+const remainingBytes = bytesTotal - bytesUploaded;
+
+const speedBytesPerSecond =
+  bytesUploaded / elapsedSeconds;
+
+const remainingSeconds =
+  Math.ceil(remainingBytes / speedBytesPerSecond);
         document.getElementById("uploadProgressContainer").style.display = "block";
         document.getElementById("uploadProgressBar").style.width = percent + "%";
         document.getElementById("uploadProgressText").textContent =
