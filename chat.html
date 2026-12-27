@@ -920,12 +920,7 @@ if (videoFile) {
     return;
   }
 
-  const { data: urlData } = supabaseClient
-    .storage
-    .from("chat-images")
-    .getPublicUrl(filePath);
-
-imageUrl = urlData.publicUrl;
+  imageUrl = filePath;
   }
 
   const { error } = await supabaseClient
