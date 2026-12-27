@@ -1190,7 +1190,7 @@ if (message.video_url) {
   video.src = signedUrl;
   video.controls = true;
   video.playsInline = true;
-
+video.preload = "metadata";
   video.style.display = "block";
   video.style.width = "100%";
   video.style.maxWidth = "280px";
