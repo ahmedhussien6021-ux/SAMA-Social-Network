@@ -1023,7 +1023,8 @@ if (!receiver) {
     return;
 }
 
-  if (receiver.user_id === currentUser.id) {
+  if (receiver.user_id === currentUser.id) { 
+    alert("Receiver validation passed!");
     alert("You cannot message yourself.");
     return;
   }
