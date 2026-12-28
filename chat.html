@@ -401,7 +401,8 @@ currentUpload = null;
         reject(error);
       }
     });
-document.getElementById("uploadProgressContainer").style.display = "block";
+    document.getElementById("uploadProgressContainer").style.display = "block";
+document.getElementById("cancelUploadButton").style.display = "inline-block";
 document.getElementById("uploadProgressText").textContent = "Uploading... 0%";
     currentUpload.start();
   });
