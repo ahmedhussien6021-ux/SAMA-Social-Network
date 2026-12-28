@@ -1023,11 +1023,12 @@ if (!receiver) {
     return;
 }
 
-  if (receiver.user_id === currentUser.id) { 
-    alert("Receiver validation passed!");
-    alert("You cannot message yourself.");
-    return;
-  }
+  if (receiver.user_id === currentUser.id) {
+  alert("You cannot message yourself.");
+  return;
+}
+
+alert("Receiver validation passed!");
 const { data: blockedUsers, error: blockCheckError } =
   await supabaseClient
     .from("blocked_users")
