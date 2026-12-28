@@ -327,21 +327,19 @@ SUPABASE_KEY
 function uploadWithProgress(bucketName, filePath, file) {
 
   return new Promise(async (resolve, reject) => {
-   alert("uploadWithProgress started");
+
     const { data: { session }, error } =
       await supabaseClient.auth.getSession();
-    alert(
-  "Session: " + (session ? "Found" : "Missing") +
-  (error ? " | Error: " + error.message : "")
-);
+
     if (error || !session) {
       reject(error || new Error("Please log in again."));
       return;
     }
+
     const uploadStartTime = Date.now();
-    alert("Creating TUS upload...");
+
     currentUpload = new tus.Upload(file, {
-alert("TUS object created!");
+
       endpoint:
         SUPABASE_URL + "/storage/v1/upload/resumable",
 
@@ -364,52 +362,58 @@ alert("TUS object created!");
 
         const percent =
           Math.round((bytesUploaded / bytesTotal) * 100);
-       const elapsedSeconds = Math.max(
-  (Date.now() - uploadStartTime) / 1000,
-  0.1
-);
 
-const remainingBytes = bytesTotal - bytesUploaded;
+        const elapsedSeconds = Math.max(
+          (Date.now() - uploadStartTime) / 1000,
+          0.1
+        );
 
-const speedBytesPerSecond =
-  bytesUploaded / elapsedSeconds;
+        const remainingBytes = bytesTotal - bytesUploaded;
 
-const uploadSpeed =
-  (speedBytesPerSecond / (1024 * 1024)).toFixed(2);
+        const speedBytesPerSecond =
+          bytesUploaded / elapsedSeconds;
 
-const remainingSeconds =
-  speedBytesPerSecond > 0
-    ? Math.ceil(remainingBytes / speedBytesPerSecond)
-    : 0;
+        const uploadSpeed =
+          (speedBytesPerSecond / (1024 * 1024)).toFixed(2);
+
+        const remainingSeconds =
+          speedBytesPerSecond > 0
+            ? Math.ceil(remainingBytes / speedBytesPerSecond)
+            : 0;
+
         document.getElementById("uploadProgressContainer").style.display = "block";
         document.getElementById("cancelUploadButton").style.display = "inline-block";
         document.getElementById("uploadProgressBar").style.width = percent + "%";
-        document.getElementById("uploadProgressText").textContent =
-  "Uploading... " + percent + "% • " +
-  uploadSpeed + " MB/s • " +
-  remainingSeconds + " sec left";
 
+        document.getElementById("uploadProgressText").textContent =
+          "Uploading... " + percent + "% • " +
+          uploadSpeed + " MB/s • " +
+          remainingSeconds + " sec left";
       },
 
       onSuccess: function() {
 
-  document.getElementById("uploadProgressBar").style.width = "100%";
-  document.getElementById("cancelUploadButton").style.display = "none";
-currentUpload = null;
-  document.getElementById("uploadProgressText").textContent =
-    "✅ Upload Complete! 100%";
+        document.getElementById("uploadProgressBar").style.width = "100%";
+        document.getElementById("cancelUploadButton").style.display = "none";
 
-  resolve(filePath);
-},
+        currentUpload = null;
+
+        document.getElementById("uploadProgressText").textContent =
+          "✅ Upload Complete! 100%";
+
+        resolve(filePath);
+      },
 
       onError: function(error) {
+        currentUpload = null;
         reject(error);
       }
     });
+
     document.getElementById("uploadProgressContainer").style.display = "block";
-document.getElementById("cancelUploadButton").style.display = "inline-block";
-document.getElementById("uploadProgressText").textContent = "Uploading... 0%";
-  alert("TUS upload starting...");
+    document.getElementById("cancelUploadButton").style.display = "inline-block";
+    document.getElementById("uploadProgressText").textContent = "Uploading... 0%";
+
     currentUpload.start();
   });
 }
