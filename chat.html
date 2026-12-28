@@ -1009,6 +1009,10 @@ const videoFile =
       .eq("username", username)
       .maybeSingle();
     alert("Checking receiver...");
+  alert(
+  "Receiver result: " +
+  JSON.stringify({ receiver, receiverError })
+);
 if (receiverError) {
     alert("User search error: " + receiverError.message);
     return;
