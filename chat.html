@@ -1007,7 +1007,7 @@ const videoFile =
       .select("user_id")
       .eq("username", username)
       .maybeSingle();
-
+    alert("Checking receiver...");
 if (receiverError) {
     alert("User search error: " + receiverError.message);
     return;
