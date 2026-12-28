@@ -327,7 +327,7 @@ SUPABASE_KEY
 function uploadWithProgress(bucketName, filePath, file) {
 
   return new Promise(async (resolve, reject) => {
-
+   alert("uploadWithProgress started");
     const { data: { session }, error } =
       await supabaseClient.auth.getSession();
     if (error || !session) {
