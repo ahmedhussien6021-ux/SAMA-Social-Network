@@ -973,6 +973,7 @@ alert("Send Message function started");
     document.getElementById("chatImage").files[0];
 const videoFile =
   document.getElementById("chatVideo").files[0];
+  alert("Video file: " + (videoFile ? videoFile.name : "No video"));
   if (videoFile) {
   const videoSizeMB =
     (videoFile.size / (1024 * 1024)).toFixed(2);
