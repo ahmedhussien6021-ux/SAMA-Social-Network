@@ -412,6 +412,12 @@ function uploadWithProgress(bucketName, filePath, file) {
       }
     });
 alert("TUS object created successfully!");
+    alert(
+  "Container: " + !!document.getElementById("uploadProgressContainer") +
+  " | Button: " + !!document.getElementById("cancelUploadButton") +
+  " | Bar: " + !!document.getElementById("uploadProgressBar") +
+  " | Text: " + !!document.getElementById("uploadProgressText")
+);
     document.getElementById("uploadProgressContainer").style.display = "block";
     document.getElementById("cancelUploadButton").style.display = "inline-block";
     document.getElementById("uploadProgressText").textContent = "Uploading... 0%";
