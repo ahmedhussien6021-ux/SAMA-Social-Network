@@ -416,7 +416,8 @@ alert("TUS object created successfully!");
     document.getElementById("cancelUploadButton").style.display = "inline-block";
     document.getElementById("uploadProgressText").textContent = "Uploading... 0%";
 alert("TUS is starting now!");
-    currentUpload.start();
+alert("Calling currentUpload.start()");
+currentUpload.start();
   });
 }
   function cancelCurrentUpload() {
