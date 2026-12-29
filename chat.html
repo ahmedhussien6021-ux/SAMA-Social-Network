@@ -408,9 +408,15 @@ function uploadWithProgress(bucketName, filePath, file) {
       },
 
       onError: function(error) {
-        currentUpload = null;
-        reject(error);
-      }
+
+  alert("TUS ERROR: " + error.message);
+
+  console.error("TUS Upload Error:", error);
+
+  currentUpload = null;
+
+  reject(error);
+}
     });
 alert("TUS object created successfully!");
     alert(
