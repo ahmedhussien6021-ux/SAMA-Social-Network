@@ -1081,13 +1081,18 @@ alert("Video size: " + (videoFile.size / (1024 * 1024)).toFixed(2) + " MB");
   const videoPath =
     currentUser.id + "/" + Date.now() + "-" + videoFile.name;
 
-  try {
+alert("Video path created!");
+
+try {
+
+  alert("Calling uploadWithProgress now!");
+
   await uploadWithProgress(
     "chat-videos",
     videoPath,
     videoFile
   );
-alert("Calling uploadWithProgress now!");
+
 } catch (error) {
 
   alert("Video upload failed: " + error.message);
@@ -1095,8 +1100,7 @@ alert("Calling uploadWithProgress now!");
 
 }
 
-    videoUrl = videoPath;
-}
+videoUrl = videoPath;
   if (imageFile) {
 
   if (!imageFile.type.startsWith("image/")) {
