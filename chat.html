@@ -1067,7 +1067,7 @@ alert("Reached video section!");
 if (videoFile) {
 
   alert("Entered video upload IF!");
-
+alert("Checking video type: " + videoFile.type);
   if (!videoFile.type.startsWith("video/")) {
     alert("Please select a video.");
     return;
