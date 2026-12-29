@@ -346,7 +346,7 @@ function uploadWithProgress(bucketName, filePath, file) {
       endpoint:
         SUPABASE_URL + "/storage/v1/upload/resumable",
 
-      retryDelays: [0, 3000, 5000, 10000],
+      retryDelays: [0, 3000, 5000, 10000, 20000, 30000, 60000],
 
       headers: {
         authorization: "Bearer " + session.access_token,
