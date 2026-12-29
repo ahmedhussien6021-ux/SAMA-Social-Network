@@ -1072,7 +1072,7 @@ alert("Checking video type: " + videoFile.type);
     alert("Please select a video.");
     return;
   }
-
+alert("Video size: " + (videoFile.size / (1024 * 1024)).toFixed(2) + " MB");
   if (videoFile.size > 50 * 1024 * 1024) {
     alert("Video must be less than 50 MB.");
     return;
