@@ -1061,8 +1061,12 @@ if (blockedUsers && blockedUsers.length > 0) {
   alert("Block check passed!");
   let imageUrl = null;
 let videoUrl = null;
+
 alert("Reached video section!");
+
 if (videoFile) {
+
+  alert("Entered video upload IF!");
 
   if (!videoFile.type.startsWith("video/")) {
     alert("Please select a video.");
