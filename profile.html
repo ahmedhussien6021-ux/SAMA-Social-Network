@@ -322,7 +322,7 @@ if (coverUrl) {
     .from("profiles")
     .upsert(profile, { onConflict: "user_id" });
 
-  
+    if (saveError) {
     alert("Save failed: " + saveError.message);
   } else {
     alert("Profile saved successfully!");
