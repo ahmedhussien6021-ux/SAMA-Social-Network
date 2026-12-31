@@ -114,10 +114,12 @@ const userIds = [
 ];
 
 const { data: reportedUsers, error: usersError } =
-  await supabaseClient
-    .from("profiles")
-    .select("user_id, username, full_name, is_suspended")
-    .in("user_id", userIds);
+  await supabaseClient.rpc(
+    "admin_get_reported_users",
+    {
+      target_user_ids: userIds
+    }
+  );
 
 if (usersError) {
   alert("Could not load reported users: " + usersError.message);
