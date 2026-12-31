@@ -84,17 +84,14 @@ const supabaseClient = window.supabase.createClient(
     return;
   }
 
-  const { data: profile } = await supabaseClient
-    .from("profiles")
-    .select("is_admin")
-    .eq("user_id", user.id)
-    .maybeSingle();
+  const { data: isAdmin, error: adminError } =
+  await supabaseClient.rpc("is_current_user_admin");
 
-  if (!profile || profile.is_admin !== true) {
-    document.getElementById("reportCount").textContent =
-      "Access denied. Admin only.";
-    return;
-  }
+if (adminError || isAdmin !== true) {
+  document.getElementById("reportCount").textContent =
+    "Access denied. Admin only.";
+  return;
+}
 
   const { data: reports, error } = await supabaseClient
     .from("user_reports")
