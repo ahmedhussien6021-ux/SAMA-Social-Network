@@ -169,7 +169,7 @@ async function loadPublicProfile() {
 
   const { data, error } = await supabaseClient
     .from("profiles")
-    .select("*")
+    .select("user_id, full_name, username, country, bio, avatar_url, cover_url")
     .eq("username", name)
     .maybeSingle();
 
