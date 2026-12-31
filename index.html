@@ -167,23 +167,22 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     return;
   }
 
-    const { data: profile, error: profileError } = await client
-    .from("profiles")
-    .select("is_suspended")
-    .eq("user_id", data.user.id)
-    .maybeSingle();
+    const { data: isSuspended, error: profileError } =
+  await client.rpc("is_current_user_suspended");
 
-  if (profileError) {
-    await client.auth.signOut();
-    message.textContent = "Could not verify account status. Please try again.";
-    return;
-  }
+if (profileError) {
+  await client.auth.signOut();
+  message.textContent =
+    "Could not verify account status. Please try again.";
+  return;
+}
 
-  if (profile?.is_suspended === true) {
-    await client.auth.signOut();
-    message.textContent = "Your SAMA account has been suspended.";
-    return;
-  }
+if (isSuspended === true) {
+  await client.auth.signOut();
+  message.textContent =
+    "Your SAMA account has been suspended.";
+  return;
+}
 
   message.textContent = "Login successful!";
   showAccount(data.user);
