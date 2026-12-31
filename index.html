@@ -198,20 +198,17 @@ client.auth.getSession().then(async ({ data }) => {
 
   const user = data.session.user;
 
-  const { data: profile, error } = await client
-    .from("profiles")
-    .select("is_suspended")
-    .eq("user_id", user.id)
-    .maybeSingle();
+  const { data: isSuspended, error } =
+  await client.rpc("is_current_user_suspended");
 
-  if (error || profile?.is_suspended === true) {
-    await client.auth.signOut();
-    document.getElementById("account").style.display = "none";
-    message.textContent = error
-      ? "Could not verify account status."
-      : "Your SAMA account has been suspended.";
-    return;
-  }
+if (error || isSuspended === true) {
+  await client.auth.signOut();
+  document.getElementById("account").style.display = "none";
+  message.textContent = error
+    ? "Could not verify account status."
+    : "Your SAMA account has been suspended.";
+  return;
+}
 
   showAccount(user);
 });
