@@ -250,14 +250,14 @@ await loadFollowCounts();
   button.disabled = true;
 
   const { error } = await supabaseClient
-    .from("user_reports")
-    .insert({
-      reporter_id: currentUserId,
-      reported_user_id: targetUserId,
-      Reason: reason,
-      Detail: detail || null,
-      Status: "pending"
-    });
+  .from("user_reports")
+  .insert({
+    reporter_id: currentUserId,
+    reported_user_id: targetUserId,
+    reason: reason,
+    details: detail || null,
+    status: "pending"
+  });
 
   button.disabled = false;
 
