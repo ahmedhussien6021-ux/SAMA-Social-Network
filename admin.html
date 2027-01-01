@@ -262,7 +262,92 @@ card.append(reason, details, status, statusSelect, updateButton);
 list.appendChild(card);
   });
 }
+async function searchUsers() {
 
+  const searchTerm =
+    document.getElementById("userSearch").value.trim();
+
+  const usersList =
+    document.getElementById("usersList");
+
+  if (!searchTerm) {
+    usersList.innerHTML = "<p>Please enter a username or name.</p>";
+    return;
+  }
+
+  usersList.innerHTML = "<p>Searching users...</p>";
+
+  const { data: users, error } =
+    await supabaseClient.rpc("admin_search_users", {
+      search_term: searchTerm
+    });
+
+  if (error) {
+    usersList.textContent = "Search Error: " + error.message;
+    return;
+  }
+
+  usersList.innerHTML = "";
+
+  if (!users || users.length === 0) {
+    usersList.textContent = "No users found.";
+    return;
+  }
+
+  users.forEach(user => {
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const name = document.createElement("p");
+    name.textContent =
+      "@" + user.username + " (" + (user.full_name || "No name") + ")";
+
+    const accountStatus = document.createElement("p");
+    accountStatus.textContent = user.is_suspended
+      ? "Account Status: Suspended"
+      : "Account Status: Active";
+
+    const button = document.createElement("button");
+
+    button.textContent = user.is_suspended
+      ? "Unsuspend User"
+      : "Suspend User";
+
+    button.onclick = async function () {
+
+      const suspend = !user.is_suspended;
+
+      if (!confirm(
+        suspend
+          ? "Are you sure you want to suspend this user?"
+          : "Are you sure you want to unsuspend this user?"
+      )) return;
+
+      const { error } = await supabaseClient.rpc(
+        "admin_set_user_suspension",
+        {
+          target_user_id: user.user_id,
+          suspend_account: suspend
+        }
+      );
+
+      if (error) {
+        alert("Action failed: " + error.message);
+        return;
+      }
+
+      alert("User status updated successfully!");
+
+      searchUsers();
+    };
+
+    card.append(name, accountStatus, button);
+    usersList.appendChild(card);
+
+  });
+
+}
 loadReports();
 </script>
 </body>
