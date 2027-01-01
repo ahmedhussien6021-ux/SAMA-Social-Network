@@ -78,31 +78,36 @@ const supabaseClient = window.supabase.createClient(
   const { data: { user }, error: authError } =
     await supabaseClient.auth.getUser();
 
-  if (authError || !user) {
-    document.getElementById("reportCount").textContent =
-      "Please login first.";
-    return;
-  }
-
-  const { data: isAdmin, error: adminError } =
-  await supabaseClient.rpc("is_current_user_admin");
-
-if (adminError || isAdmin !== true) {
+    if (authError || !user) {
   document.getElementById("reportCount").textContent =
-    "Access denied. Admin only.";
+    "Please login first.";
   return;
 }
 
-  const { data: reports, error } = await supabaseClient
-    .from("user_reports")
-    .select("*")
-    .order("created_at", { ascending: false });
+const { data: isAdmin, error: adminError } =
+  await supabaseClient.rpc("is_current_user_admin");
 
-  if (error) {
-    document.getElementById("reportCount").textContent =
-      "Error: " + error.message;
-    return;
-  }
+if (adminError) {
+  alert("Admin RPC Error: " + adminError.message);
+  console.error("Admin Error:", adminError);
+  return;
+}
+
+if (isAdmin !== true) {
+  alert("Admin Check Result: " + JSON.stringify(isAdmin));
+  return;
+}
+
+const { data: reports, error } = await supabaseClient
+  .from("user_reports")
+  .select("*")
+  .order("created_at", { ascending: false });
+
+if (error) {
+  document.getElementById("reportCount").textContent =
+    "Error: " + error.message;
+  return;
+}
 
   document.getElementById("reportCount").textContent =
     "Total Reports: " + reports.length;
