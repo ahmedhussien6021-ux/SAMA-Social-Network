@@ -359,6 +359,51 @@ list.appendChild(card);
   await loadReports();
   await loadDashboardStats();
 }
+  async function showUserDetails(userId) {
+  const box = document.getElementById("userDetails");
+
+  box.style.display = "block";
+  box.innerHTML = "<h3>👤 User Details</h3><p>Loading user details...</p>";
+
+  const { data, error } = await supabaseClient.rpc(
+    "admin_get_user_details",
+    { target_user_id: userId }
+  );
+
+  if (error) {
+    box.textContent = "Error: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    box.textContent = "User not found.";
+    return;
+  }
+
+  const user = data[0];
+
+  box.innerHTML = "";
+
+  const title = document.createElement("h3");
+  title.textContent = "👤 User Details";
+
+  const fields = [
+    ["Username", "@" + user.username],
+    ["Full Name", user.full_name || "Not provided"],
+    ["Country", user.country || "Not provided"],
+    ["Bio", user.bio || "Not provided"],
+    ["Account Status", user.is_suspended ? "Suspended" : "Active"],
+    ["User ID", user.user_id]
+  ];
+
+  box.appendChild(title);
+
+  fields.forEach(([label, value]) => {
+    const p = document.createElement("p");
+    p.textContent = label + ": " + value;
+    box.appendChild(p);
+  });
+}
 async function searchUsers() {
 
   const searchTerm =
