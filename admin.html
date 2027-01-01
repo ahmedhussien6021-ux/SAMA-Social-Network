@@ -105,7 +105,12 @@ if (adminError) {
 }
 
 if (isAdmin !== true) {
-  alert("Admin Check Result: " + JSON.stringify(isAdmin));
+  document.getElementById("reportCount").textContent =
+    "Access Denied: Admin permission required.";
+
+  document.getElementById("reportsList").innerHTML =
+    "<p>You do not have permission to view reports.</p>";
+
   return;
 }
 
