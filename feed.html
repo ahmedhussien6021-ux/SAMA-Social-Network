@@ -110,7 +110,19 @@ const supabaseClient = window.supabase.createClient(
 SUPABASE_URL,
 SUPABASE_KEY
 );
+async function updateLastSeen() {
+  const { error } = await supabaseClient.rpc(
+    "update_my_last_seen"
+  );
 
+  if (error) {
+    console.error("Last Seen Update Error:", error.message);
+  }
+}
+
+updateLastSeen();
+
+setInterval(updateLastSeen, 30000);
 async function createPost() {
 
   const { data: { user } } =
