@@ -213,7 +213,7 @@ const usersMap = {};
 reportedUsers.forEach(user => {
   usersMap[user.user_id] = user;
 });
-  reports.forEach(report => {
+  filteredReports.forEach(report => {
     const card = document.createElement("div");
     card.className = "card";
 const reportedUser = usersMap[report.reported_user_id];
