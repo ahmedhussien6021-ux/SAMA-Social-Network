@@ -438,54 +438,62 @@ async function searchUsers() {
 
   users.forEach(user => {
 
-    const card = document.createElement("div");
-    card.className = "card";
+  const card = document.createElement("div");
+  card.className = "card";
 
-    const name = document.createElement("p");
-    name.textContent =
-      "@" + user.username + " (" + (user.full_name || "No name") + ")";
+  const name = document.createElement("p");
+  name.textContent =
+    "@" + user.username + " (" + (user.full_name || "No name") + ")";
 
-    const accountStatus = document.createElement("p");
-    accountStatus.textContent = user.is_suspended
-      ? "Account Status: Suspended"
-      : "Account Status: Active";
+  const accountStatus = document.createElement("p");
+  accountStatus.textContent = user.is_suspended
+    ? "Account Status: Suspended"
+    : "Account Status: Active";
 
-    const button = document.createElement("button");
+  const button = document.createElement("button");
 
-    button.textContent = user.is_suspended
-      ? "Unsuspend User"
-      : "Suspend User";
+  button.textContent = user.is_suspended
+    ? "Unsuspend User"
+    : "Suspend User";
 
-    button.onclick = async function () {
+  button.onclick = async function () {
 
-      const suspend = !user.is_suspended;
+    const suspend = !user.is_suspended;
 
-      if (!confirm(
-        suspend
-          ? "Are you sure you want to suspend this user?"
-          : "Are you sure you want to unsuspend this user?"
-      )) return;
+    if (!confirm(
+      suspend
+        ? "Are you sure you want to suspend this user?"
+        : "Are you sure you want to unsuspend this user?"
+    )) return;
 
-      const { error } = await supabaseClient.rpc(
-        "admin_set_user_suspension",
-        {
-          target_user_id: user.user_id,
-          suspend_account: suspend
-        }
-      );
-
-      if (error) {
-        alert("Action failed: " + error.message);
-        return;
+    const { error } = await supabaseClient.rpc(
+      "admin_set_user_suspension",
+      {
+        target_user_id: user.user_id,
+        suspend_account: suspend
       }
+    );
 
-      alert("User status updated successfully!");
+    if (error) {
+      alert("Action failed: " + error.message);
+      return;
+    }
 
-      searchUsers();
-    };
-    
-    
-  });
+    alert("User status updated successfully!");
+    searchUsers();
+  };
+
+  const detailsButton = document.createElement("button");
+  detailsButton.textContent = "View Details";
+
+  detailsButton.onclick = function () {
+    showUserDetails(user.user_id);
+  };
+
+  card.append(name, accountStatus, button, detailsButton);
+  usersList.appendChild(card);
+
+});
 
 }
 loadReports();
