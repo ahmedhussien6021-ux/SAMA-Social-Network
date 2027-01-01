@@ -226,6 +226,48 @@ await loadFollowCounts();
   document.getElementById("followersCount").textContent = followers ?? 0;
   document.getElementById("followingCount").textContent = following ?? 0;
 }
+  async function reportUser() {
+
+  if (!currentUserId || !targetUserId) {
+    alert("Profile is not ready.");
+    return;
+  }
+
+  if (currentUserId === targetUserId) {
+    alert("You cannot report yourself.");
+    return;
+  }
+
+  const reason = prompt(
+    "Why are you reporting this user?\n\n1. Spam\n2. Harassment\n3. Fake account\n4. Inappropriate content\n5. Other"
+  );
+
+  if (!reason) return;
+
+  const detail = prompt("Please provide more details (optional):");
+
+  const button = document.getElementById("reportBtn");
+  button.disabled = true;
+
+  const { error } = await supabaseClient
+    .from("user_reports")
+    .insert({
+      reporter_id: currentUserId,
+      reported_user_id: targetUserId,
+      Reason: reason,
+      Detail: detail || null,
+      Status: "pending"
+    });
+
+  button.disabled = false;
+
+  if (error) {
+    alert("Report failed: " + error.message);
+    return;
+  }
+
+  alert("Your report has been submitted successfully!");
+}
 async function toggleFollow() {
   if (!currentUserId || !targetUserId) {
     alert("Profile is not ready.");
