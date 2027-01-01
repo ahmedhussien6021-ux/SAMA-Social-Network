@@ -355,16 +355,14 @@ list.appendChild(card);
   document.getElementById("pendingReports").textContent =
     stats.pending_reports;
 }
-  async function refreshDashboard() {
-  await loadReports();
-  await loadDashboardStats();
-}
   async function showUserDetails(userId) {
+
   const box = document.getElementById("userDetails");
 
   box.style.display = "block";
   box.innerHTML = "<h3>👤 User Details</h3><p>Loading user details...</p>";
 
+  // Get basic user information
   const { data, error } = await supabaseClient.rpc(
     "admin_get_user_details",
     { target_user_id: userId }
@@ -382,10 +380,19 @@ list.appendChild(card);
 
   const user = data[0];
 
+  // Get user activity information
+  const { data: activityData, error: activityError } =
+    await supabaseClient.rpc(
+      "admin_get_user_activity",
+      { target_user_id: userId }
+    );
+
   box.innerHTML = "";
 
   const title = document.createElement("h3");
   title.textContent = "👤 User Details";
+
+  box.appendChild(title);
 
   const fields = [
     ["Username", "@" + user.username],
@@ -396,13 +403,54 @@ list.appendChild(card);
     ["User ID", user.user_id]
   ];
 
-  box.appendChild(title);
-
   fields.forEach(([label, value]) => {
     const p = document.createElement("p");
     p.textContent = label + ": " + value;
     box.appendChild(p);
   });
+
+  // User Activity Section
+  const activityTitle = document.createElement("h3");
+  activityTitle.textContent = "📊 User Activity";
+  box.appendChild(activityTitle);
+
+  if (activityError) {
+    const errorText = document.createElement("p");
+    errorText.textContent =
+      "Activity Error: " + activityError.message;
+    box.appendChild(errorText);
+    return;
+  }
+
+  const activity = activityData && activityData[0];
+
+  if (!activity) {
+    const noData = document.createElement("p");
+    noData.textContent = "No activity information available.";
+    box.appendChild(noData);
+    return;
+  }
+
+  function formatDate(value) {
+    return value
+      ? new Date(value).toLocaleString()
+      : "Not available";
+  }
+
+  const activityFields = [
+    ["Account Created", formatDate(activity.account_created_at)],
+    ["Last Seen", formatDate(activity.last_seen)],
+    ["Total Posts", activity.total_posts],
+    ["Total Comments", activity.total_comments],
+    ["Total Reports", activity.total_reports]
+  ];
+
+  activityFields.forEach(([label, value]) => {
+    const p = document.createElement("p");
+    p.textContent = label + ": " + value;
+    box.appendChild(p);
+  });
+
 }
 async function searchUsers() {
 
