@@ -346,6 +346,10 @@ list.appendChild(card);
   document.getElementById("pendingReports").textContent =
     stats.pending_reports;
 }
+  async function refreshDashboard() {
+  await loadReports();
+  await loadDashboardStats();
+}
 async function searchUsers() {
 
   const searchTerm =
