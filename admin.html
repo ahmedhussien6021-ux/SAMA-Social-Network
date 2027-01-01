@@ -60,7 +60,22 @@ button {
   </div>
 
   <div id="reportsList"></div>
+<div class="card">
+  <h2>👥 User Management</h2>
+  <p>Search and manage SAMA users</p>
 
+  <input
+    type="text"
+    id="userSearch"
+    placeholder="Search by username or full name..."
+  >
+
+  <button onclick="searchUsers()">Search</button>
+
+  <div id="usersList">
+    <p>Search for a user to begin.</p>
+  </div>
+</div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
