@@ -179,8 +179,15 @@ if (error) {
   return;
 }
 
-  document.getElementById("reportCount").textContent =
-    "Total Reports: " + reports.length;
+  const filter = document.getElementById("reportFilter").value;
+
+const filteredReports = filter === "all"
+  ? reports
+  : reports.filter(report => report.status === filter);
+
+document.getElementById("reportCount").textContent =
+  "Showing " + filteredReports.length +
+  " of " + reports.length + " Reports";
 
   const list = document.getElementById("reportsList");
   list.innerHTML = "";
