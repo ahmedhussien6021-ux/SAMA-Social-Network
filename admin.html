@@ -293,6 +293,41 @@ card.append(reason, details, status, statusSelect, updateButton);
 list.appendChild(card);
   });
 }
+  async function loadDashboardStats() {
+
+  const { data, error } = await supabaseClient.rpc(
+    "admin_get_dashboard_stats"
+  );
+
+  if (error) {
+    console.error("Statistics Error:", error);
+    
+    document.getElementById("totalUsers").textContent = "Error";
+    document.getElementById("activeUsers").textContent = "Error";
+    document.getElementById("suspendedUsers").textContent = "Error";
+    document.getElementById("totalReports").textContent = "Error";
+    document.getElementById("pendingReports").textContent = "Error";
+
+    return;
+  }
+
+  const stats = data[0];
+
+  document.getElementById("totalUsers").textContent =
+    stats.total_users;
+
+  document.getElementById("activeUsers").textContent =
+    stats.active_users;
+
+  document.getElementById("suspendedUsers").textContent =
+    stats.suspended_users;
+
+  document.getElementById("totalReports").textContent =
+    stats.total_reports;
+
+  document.getElementById("pendingReports").textContent =
+    stats.pending_reports;
+}
 async function searchUsers() {
 
   const searchTerm =
