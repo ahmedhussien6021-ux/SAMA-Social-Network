@@ -83,7 +83,7 @@ const supabaseClient = window.supabase.createClient(
     "Please login first.";
   return;
 }
-
+alert("Logged-in User ID: " + user.id);
 const { data: isAdmin, error: adminError } =
   await supabaseClient.rpc("is_current_user_admin");
 
