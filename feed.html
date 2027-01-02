@@ -111,22 +111,16 @@ SUPABASE_URL,
 SUPABASE_KEY
 );
 async function updateLastSeen() {
-
-  alert("Last Seen Update Started");
-
-  const { data, error } = await supabaseClient.rpc(
+  const { error } = await supabaseClient.rpc(
     "update_my_last_seen"
   );
 
   if (error) {
-    alert("Last Seen Error: " + error.message);
-    console.error(error);
-    return;
+    console.error("Last Seen Update Error:", error.message);
   }
-
-  alert("Last Seen Updated Successfully!");
 }
-  updateLastSeen();
+
+updateLastSeen();
 
 setInterval(updateLastSeen, 30000);
 async function createPost() {
