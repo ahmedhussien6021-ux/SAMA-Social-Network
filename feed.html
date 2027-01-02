@@ -126,6 +126,9 @@ async function updateLastSeen() {
 
   alert("Last Seen Updated Successfully!");
 }
+  updateLastSeen();
+
+setInterval(updateLastSeen, 30000);
 async function createPost() {
 
   const { data: { user } } =
