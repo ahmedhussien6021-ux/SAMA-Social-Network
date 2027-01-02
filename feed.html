@@ -111,12 +111,24 @@ SUPABASE_URL,
 SUPABASE_KEY
 );
 async function updateLastSeen() {
+  const { data: { user }, error: authError } =
+    await supabaseClient.auth.getUser();
+
+  if (authError || !user) {
+    console.error("Auth Error:", authError);
+    return;
+  }
+
+  console.log("Logged in User ID:", user.id);
+
   const { error } = await supabaseClient.rpc(
     "update_my_last_seen"
   );
 
   if (error) {
-    console.error("Last Seen Update Error:", error.message);
+    console.error("Last Seen RPC Error:", error.message);
+  } else {
+    console.log("Last Seen Updated for:", user.id);
   }
 }
 
